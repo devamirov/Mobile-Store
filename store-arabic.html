@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>بروموتك ريفيرب – المتجر (نسخة عربية)</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    footer {
+      margin-top: auto;
+    }
+    .card { transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+    .coupons-btn-wrap {
+      top: 2mm;
+    }
+    .cart-btn {
+      padding: 0.35rem 0.75rem;
+    }
+    @media (min-width: 1024px) {
+      .coupons-btn-wrap {
+        top: 1mm;
+      }
+    }
+  </style>
+<style>
+.product-card img {
+  width: 100%;
+  max-width: 350px;
+  max-height: 350px;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+</style></head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col" dir="rtl">
+<!-- زر العودة - النسخة العربية على الجهة اليسرى -->
+<div class="absolute top-0 left-0 z-30">
+<a class="flex items-center bg-white text-sm text-blue-700 font-semibold px-3 py-1 rounded-full shadow hover:bg-gray-100 transition space-x-2 space-x-reverse animate-pulse duration-300 ease-in-out" href="arabic.html">
+<img alt="PromoTech Rewards" class="w-4 h-4 transform transition duration-700 ease-in-out hover:scale-105 animate-fade-in animate-pulse" src="lol.jpg"/>
+<span>رجوع</span>
+<svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</div>
+<!-- زر الكوبونات في الزاوية العلوية اليمنى -->
+<div class="coupons-btn-wrap absolute right-0 z-30">
+<a class="flex items-center bg-yellow-400 text-xs text-white font-semibold px-3 py-1 rounded-full shadow hover:bg-yellow-500 transition space-x-2 space-x-reverse animate-pulse duration-300 ease-in-out" href="coupons-arabic.html">
+<span>🎟 الكوبونات</span>
+</a>
+</div>
+<!-- رأس الصفحة / سلة -->
+<header class="bg-white shadow">
+<div class="max-w-7xl mx-auto px-8 py-8 flex items-center justify-between">
+<h1 class="text-2xl font-extrabold">🛍 بروموتك ريفيرب® المتجر</h1>
+<div class="flex items-center gap-4">
+<label class="hidden sm:block text-sm font-semibold">فلترة</label>
+<select class="border rounded-md px-2 py-0 text-xs h-8 leading-tight align-middle" id="categoryFilter" onchange="filterCategory()" style="font-size:12px;height:28px;line-height:20px;padding:2px 8px;-webkit-appearance:none;appearance:none;">
+<option value="all">الكل</option>
+<option value="iphone">آيفون</option>
+<option value="airpods">إيربودس</option>
+<option value="macbook">ماكبوك</option>
+<option value="watch">ساعة أبل</option>
+</select>
+<a class="cart-btn relative inline-flex items-center bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" href="cart-arabic.html">
+          🛒 <span class="ml-2 mr-1">السلة</span>
+<span class="ml-2 inline-block bg-white text-blue-700 rounded-full px-2 py-0.5 text-xs font-bold" id="cart-count">0</span>
+</a>
+</div>
+</div>
+</header>
+<!-- الشبكة -->
+<main class="max-w-7xl mx-auto px-4 py-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="grid"><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="آيفون ١٤ برو ماكس" class="w-full h-56 object-cover" src="iphone14promaxspaceblack.jpg"/><div class="p-4"><h3 class="text-lg font-bold">آيفون ١٤ برو ماكس</h3><p class="text-gray-600 text-sm mb-2">٥١٢ جيجابايت • Black Space</p></div><div class="px-4 pb-4 flex items-center justify-between"><span class="text-green-600 font-semibold">٨٣٩$</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('آيفون ١٤ برو ماكس', 839)">اشتري الآن</button></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone">
+<img alt="iPhone 14 Pro" class="w-full h-56 object-cover" src="iphone14pro.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">آيفون ١٤ برو</h3>
+<p class="text-gray-600 text-sm mb-2">٢٥٦ جيجا بايت • Deep Purple • بطارية ٩٧%</p>
+</div>
+<div class="px-4 pb-4 flex items-center justify-between">
+<span class="text-green-600 font-semibold">٦٢٩$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('iPhone 14 Pro', 629)">اشتري الآن</button>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="آيفون ١٤" class="w-full h-56 object-cover" id="img-iphone_14" src="iphone14.jpg"/><div class="p-4"><h3 class="text-lg font-bold">آيفون ١٤</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_14" onchange="updateVariantUI('iphone_14')"><option value="128GB">١٢٨ جيجا بايت</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_14" onchange="updateVariantUI('iphone_14')"><option value="Midnight">Midnight</option><option value="Product Red">Product Red</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_14">٥٢٤$</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_14')">اشتري الآن</button></div><script id="data-iphone_14" type="application/json">[{"storage": "128GB", "color": "Midnight", "price": 524, "img": "iphone14.jpg"}, {"storage": "128GB", "color": "Product Red", "price": 524, "img": "iphone14productred.jpg"}]</script></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="آيفون ١٣ برو ماكس" class="w-full h-56 object-cover" src="iphone13promaxsilver.jpg"/><div class="p-4"><h3 class="text-lg font-bold">آيفون ١٣ برو ماكس</h3><p class="text-gray-600 text-sm mb-2">٥١٢ جيجابايت • Silver</p></div><div class="px-4 pb-4 flex items-center justify-between"><span class="text-green-600 font-semibold">٧٩٠$</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('آيفون ١٣ برو ماكس', 790)">اشتري الآن</button></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone">
+<img alt="iPhone 13 Pro" class="w-full h-56 object-cover" id="img-iphone_13_pro" src="iphone13graphite.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">آيفون ١٣ برو</h3>
+<!-- نفس النص العربي يبقى كما هو، المتغيرات فقط عبر القوائم -->
+<div class="flex items-center gap-2 mb-2">
+<select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_13_pro" onchange="updateVariantUI('iphone_13_pro')">
+<option value="128GB">١٢٨ جيجا بايت</option>
+<option value="256GB">٢٥٦ جيجا بايت</option>
+</select>
+<select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_13_pro" onchange="updateVariantUI('iphone_13_pro')">
+<option value="Graphite">Graphite</option>
+<option value="Sierra Blue">Sierra Blue</option>
+</select>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold" id="price-iphone_13_pro">٤٨٩$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_13_pro')">اشتري الآن</button>
+</div>
+<script id="data-iphone_13_pro" type="application/json">
+            [
+              {"storage":"128GB","color":"Graphite","price":489,"img":"iphone13graphite.jpg"},
+              {"storage":"256GB","color":"Sierra Blue","price":517,"img":"iphone13pro.jpg"}
+            ]
+          </script>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="آيفون ١٣" class="w-full h-56 object-cover" src="iphone13starlight.jpg"/><div class="p-4"><h3 class="text-lg font-bold">آيفون ١٣</h3><p class="text-gray-600 text-sm mb-2">١٢٨ جيجابايت • Starlight</p></div><div class="px-4 pb-4 flex items-center justify-between"><span class="text-green-600 font-semibold">٤٤٧$</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('آيفون ١٣', 447)">اشتري الآن</button></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="آيفون ١٢ برو ماكس" class="w-full h-56 object-cover" src="iphone12promaxpacificblue.jpg"/><div class="p-4"><h3 class="text-lg font-bold">آيفون ١٢ برو ماكس</h3><p class="text-gray-600 text-sm mb-2">٢٥٦ جيجابايت • Pacific Blue</p></div><div class="px-4 pb-4 flex items-center justify-between"><span class="text-green-600 font-semibold">٥١٠$</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('آيفون ١٢ برو ماكس', 510)">اشتري الآن</button></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone">
+<img alt="iPhone 12 Pro" class="w-full h-56 object-cover" id="img-iphone_12_pro" src="iphone12silver.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">آيفون ١٢ برو</h3>
+<div class="flex items-center gap-2 mb-2">
+<select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_12_pro" onchange="updateVariantUI('iphone_12_pro')">
+<option value="128GB">١٢٨ جيجا بايت</option>
+<option value="256GB">٢٥٦ جيجا بايت</option>
+</select>
+<select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_12_pro" onchange="updateVariantUI('iphone_12_pro')">
+<option value="Silver">Silver</option>
+<option value="Gold">Gold</option>
+</select>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold" id="price-iphone_12_pro">٣٩١$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_12_pro')">اشتري الآن</button>
+</div>
+<script id="data-iphone_12_pro" type="application/json">
+            [
+              {"storage":"128GB","color":"Silver","price":391,"img":"iphone12silver.jpg"},
+              {"storage":"256GB","color":"Gold","price":419,"img":"iphone12gold.jpg"}
+            ]
+          </script>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="آيفون ١٢" class="w-full h-56 object-cover" id="img-iphone_12" src="iphone12black.jpg"/><div class="p-4"><h3 class="text-lg font-bold">آيفون ١٢</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_12" onchange="updateVariantUI('iphone_12')"><option value="256GB">٢٥٦ جيجا بايت</option><option value="128GB">١٢٨ جيجا بايت</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_12" onchange="updateVariantUI('iphone_12')"><option value="Black">Black</option><option value="White">White</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_12">٤١٩$</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_12')">اشتري الآن</button></div><script id="data-iphone_12" type="application/json">[{"storage": "256GB", "color": "Black", "price": 419, "img": "iphone12black.jpg"}, {"storage": "128GB", "color": "White", "price": 398, "img": "iphone12white.jpg"}]</script></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone">
+<img alt="iPhone 11 Pro" class="w-full h-56 object-cover" id="img-iphone_11_pro" src="iphone11gray.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">آيفون ١١ برو</h3>
+<div class="flex items-center gap-2 mb-2">
+<select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_11_pro" onchange="updateVariantUI('iphone_11_pro')">
+<option value="128GB">١٢٨ جيجا بايت</option>
+<option value="256GB">٢٥٦ جيجا بايت</option>
+</select>
+<select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_11_pro" onchange="updateVariantUI('iphone_11_pro')">
+<option value="Space Gray">Space Gray</option>
+<option value="Midnight Green">Midnight Green</option>
+</select>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold" id="price-iphone_11_pro">٣٢١$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_11_pro')">اشتري الآن</button>
+</div>
+<script id="data-iphone_11_pro" type="application/json">
+            [
+              {"storage":"128GB","color":"Space Gray","price":321,"img":"iphone11gray.jpg"},
+              {"storage":"256GB","color":"Midnight Green","price":342,"img":"iphone11green.jpg"}
+            ]
+          </script>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="آيفون ١١" class="w-full h-56 object-cover" id="img-iphone_11" src="iphone11productred.jpg"/><div class="p-4"><h3 class="text-lg font-bold">آيفون ١١</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_11" onchange="updateVariantUI('iphone_11')"><option value="256GB">٢٥٦ جيجا بايت</option><option value="128GB">١٢٨ جيجا بايت</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_11" onchange="updateVariantUI('iphone_11')"><option value="Product Red">Product Red</option><option value="Black">Black</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_11">٣٧٠$</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_11')">اشتري الآن</button></div><script id="data-iphone_11" type="application/json">[{"storage": "256GB", "color": "Product Red", "price": 370, "img": "iphone11productred.jpg"}, {"storage": "128GB", "color": "Black", "price": 342, "img": "iphone11black.jpg"}]</script></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="آيفون إكس إس ماكس" class="w-full h-56 object-cover" id="img-iphone_xs_max" src="iphonexsmaxspacegray.jpg"/><div class="p-4"><h3 class="text-lg font-bold">آيفون إكس إس ماكس</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_xs_max" onchange="updateVariantUI('iphone_xs_max')"><option value="512GB">٥١٢ جيجا بايت</option><option value="256GB">٢٥٦ جيجا بايت</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_xs_max" onchange="updateVariantUI('iphone_xs_max')"><option value="Space Gray">Space Gray</option><option value="Silver">Silver</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_xs_max">٤٣٣$</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_xs_max')">اشتري الآن</button></div><script id="data-iphone_xs_max" type="application/json">[{"storage": "512GB", "color": "Space Gray", "price": 433, "img": "iphonexsmaxspacegray.jpg"}, {"storage": "256GB", "color": "Silver", "price": 405, "img": "iphonexsmaxsilver.jpg"}]</script></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone">
+<img alt="iPhone XS" class="w-full h-56 object-cover" id="img-iphone_xs" src="iphonexssilver.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">آيفون إكس أس</h3>
+<div class="flex items-center gap-2 mb-2">
+<select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_xs" onchange="updateVariantUI('iphone_xs')">
+<option value="128GB">١٢٨ جيجا بايت</option>
+<option value="256GB">٢٥٦ جيجا بايت</option>
+</select>
+<select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_xs" onchange="updateVariantUI('iphone_xs')">
+<option value="Silver">Silver</option>
+<option value="Gold">Gold</option>
+</select>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold" id="price-iphone_xs">٢٥٨$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_xs')">اشتري الآن</button>
+</div>
+<script id="data-iphone_xs" type="application/json">
+            [
+              {"storage":"128GB","color":"Silver","price":258,"img":"iphonexssilver.jpg"},
+              {"storage":"256GB","color":"Gold","price":279,"img":"iphonexs.jpg"}
+            ]
+          </script>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="آيفون إس إي ٢٠٢٢" class="w-full h-56 object-cover" src="iphonese2022midnight.jpg"/><div class="p-4"><h3 class="text-lg font-bold">آيفون إس إي ٢٠٢٢</h3><p class="text-gray-600 text-sm mb-2">١٢٨ جيجابايت • midnight</p></div><div class="px-4 pb-4 flex items-center justify-between"><span class="text-green-600 font-semibold">٣٠٠$</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('آيفون إس إي ٢٠٢٢', 300)">اشتري الآن</button></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="آيفون إس إي ٢٠٢٠" class="w-full h-56 object-cover" src="iphonese2020productred.jpg"/><div class="p-4"><h3 class="text-lg font-bold">آيفون إس إي ٢٠٢٠</h3><p class="text-gray-600 text-sm mb-2">٢٥٦ جيجابايت • Product Red</p></div><div class="px-4 pb-4 flex items-center justify-between"><span class="text-green-600 font-semibold">٢٦٥$</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('آيفون إس إي ٢٠٢٠', 265)">اشتري الآن</button></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="airpods">
+<img alt="AirPods 2nd Gen" class="w-full h-56 object-cover" src="airpods.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">ايربودز (الجيل الثاني)</h3>
+<p class="text-gray-600 text-sm mb-2">أصلية • تم تنظيفها واختبارها • حافظة شحن لاسلكية</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">٩٠$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('AirPods (2nd Gen)', 90)">اشتري الآن</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="airpods">
+<img alt="AirPods Pro" class="w-full h-56 object-cover" src="airpodspro.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">ايربود برو</h3>
+<p class="text-gray-600 text-sm mb-2">إلغاء ضوضاء نشط • حالة ممتازة • MagSafe</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">١٢٥$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('AirPods Pro', 125)">اشتري الآن</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="macbook">
+<img alt="MacBook Pro 13" class="w-full h-56 object-cover" src="macbookpro.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">ماكبوك برو</h3>
+<p class="text-gray-600 text-sm mb-2">١٣" • ٢٠٢٠ • i5 • ٨ جيجا بايت رام • ٢٥٦ جيجا بايت اس اس دي</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">٦٦٤$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('MacBook Pro 13 (2020)', 664)">اشتري الآن</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="macbook">
+<img alt="MacBook Air M1" class="w-full h-56 object-cover" src="macbookair.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">ماكبوك اير</h3>
+<p class="text-gray-600 text-sm mb-2">M1 • ٢٠٢٠ • ٨ جيجا بايت رام • ٢٥٦ جيجا بايت اس اس دي</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">٦٢٩$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('MacBook Air M1 (2020)', 629)">اشتري الآن</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="watch">
+<img alt="Apple Watch Series 8" class="w-full h-56 object-cover" src="watch8.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">ساعة أبل السلسة ٨</h3>
+<p class="text-gray-600 text-sm mb-2">٤٥ ملم • نظام تحديد المواقع (جي بي اس) + خلوي • أسود</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">٣٠٠$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('Apple Watch Series 8', 300)">اشتري الآن</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="watch">
+<img alt="Apple Watch SE" class="w-full h-56 object-cover" src="watchse.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">ساعة أبل اس اي</h3>
+<p class="text-gray-600 text-sm mb-2">٤٠ ملم • نظام تحديد المواقع (جي بي اس) • فضي</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">٢٠٩$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('Apple Watch SE', 209)">اشتري الآن</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="watch">
+<img alt="Apple Watch Series 6" class="w-full h-56 object-cover" src="watch6.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">ساعة أبل السلسة ٦</h3>
+<p class="text-gray-600 text-sm mb-2">٤٤ ملم • نظام تحديد المواقع (جي بي اس) • أزرق</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">٢٤٤$</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('Apple Watch Series 6', 244)">اشتري الآن</button>
+</div>
+</div>
+</div></div>
+<!-- شريط الدفع -->
+<div class="mt-10 flex flex-col sm:flex-row items-center justify-between bg-white border rounded-lg p-4" id="cart">
+<div class="text-sm text-gray-700">
+<strong>عناصر السلة:</strong> <span id="cart-items">0</span> •
+        <strong>الإجمالي:</strong> $<span id="cart-total">0</span>
+</div>
+<div class="mt-3 sm:mt-0 space-x-0 space-y-2 sm:space-y-0 sm:space-x-3 flex flex-col sm:flex-row">
+<a class="inline-block bg-green-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-green-700" href="checkout-arabic.html">الدفع (كريبتو/بطاقة)</a>
+<button class="inline-block bg-red-200 text-red-800 px-5 py-2 rounded-full text-sm font-semibold hover:bg-red-300" onclick="clearCart()">تفريغ السلة</button>
+</div>
+</div>
+</main>
+<script>
+
+    function toArabicDigits(s){
+      return String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+    
+    // سلة دائمة عبر localStorage (دون تغيير أي نصوص في الواجهة)
+    const CART_KEY = 'promotech_cart_v1';
+
+    function getCart(){
+      try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+      catch { return []; }
+    }
+    function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); }
+
+    function cartCount(){ return getCart().reduce((n,i)=>n + (i.qty||0), 0); }
+    function cartTotal(){ return getCart().reduce((s,i)=>s + (i.price||0) * (i.qty||1), 0); }
+
+    function updateCartUI(){
+      const count = cartCount();
+      const total = cartTotal();
+      const $count = document.getElementById('cart-count');
+      const $items = document.getElementById('cart-items');
+      const $total = document.getElementById('cart-total');
+      if($count) $count.textContent = toArabicDigits(count);
+      if($items) $items.textContent = toArabicDigits(count);
+      if($total) $total.textContent = toArabicDigits(total.toFixed(2));
+
+      // تخزين ملخص للمحاسبة في الصفحة التالية
+      const payload = { items: getCart(), subtotal: total, tax: total * 0.11, currency: 'USD' };
+      localStorage.setItem('promotech_checkout_summary_v1', JSON.stringify({ ...payload, total: payload.subtotal + payload.tax }));
+    }
+
+    function showAddedToCartToast(){
+      const msg = document.createElement('div');
+      msg.textContent = 'تمت إضافة المنتج إلى السلة';
+      msg.setAttribute('role','status');
+      msg.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#059669;color:white;padding:12px 20px;border-radius:9999px;font-size:14px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,0.2);z-index:9999;animation:promoToast 0.3s ease;';
+      document.body.appendChild(msg);
+      setTimeout(function(){ msg.remove(); }, 2500);
+    }
+    document.head.appendChild(document.createElement('style')).textContent = '@keyframes promoToast{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
+
+    function addToCart(name, price){
+      const cart = getCart();
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const idx = cart.findIndex(i => i.id === id && i.price === price);
+      if(idx >= 0) cart[idx].qty += 1;
+      else cart.push({ id, name, price, qty: 1 });
+      saveCart(cart);
+      updateCartUI();
+      showAddedToCartToast();
+    }
+
+    function clearCart(){
+      localStorage.removeItem(CART_KEY);
+      localStorage.removeItem('promotech_checkout_summary_v1');
+      updateCartUI();
+    }
+
+    function filterCategory(){
+      const selected = document.getElementById('categoryFilter').value;
+      document.querySelectorAll('.product-card').forEach(card => {
+        const cat = card.getAttribute('data-category');
+        card.style.display = (selected === 'all' || selected === cat) ? 'block' : 'none';
+      });
+    }
+  </script>
+<script>
+    // --- أدوات المتغيرات للمنتجات المجمّعة ---
+    function findVariant(list, storage, color){
+      return list.find(v => v.storage === storage && v.color === color) || list[0];
+    }
+    function updateVariantUI(key){
+      const variants = JSON.parse(document.getElementById(`data-${key}`).textContent);
+      const storage = document.getElementById(`sel-storage-${key}`).value;
+      const color = document.getElementById(`sel-color-${key}`).value;
+      const v = findVariant(variants, storage, color);
+      const priceEl = document.getElementById(`price-${key}`);
+      const imgEl = document.getElementById(`img-${key}`);
+      if(priceEl) priceEl.textContent = `${toArabicDigits(v.price)}$`;
+      if(imgEl && v.img) imgEl.src = v.img;
+    }
+    function addVariantToCart(key){
+      const variants = JSON.parse(document.getElementById(`data-${key}`).textContent);
+      const storage = document.getElementById(`sel-storage-${key}`).value;
+      const color = document.getElementById(`sel-color-${key}`).value;
+      const v = findVariant(variants, storage, color);
+      const name = `${key.replaceAll('_',' ').replace(/^./, c=>c.toUpperCase())} (${v.storage} • ${v.color})`;
+      addToCart(name, v.price);
+    }
+    // تهيئة أسعار وصور المتغيرات عند التحميل
+    document.addEventListener('DOMContentLoaded', () => {
+      ['iphone_13_pro','iphone_12_pro','iphone_11_pro','iphone_xs','iphone_14','iphone_12','iphone_11','iphone_xs_max'].forEach(updateVariantUI);
+      updateCartUI();
+    });
+  </script>
+  <footer class="mt-auto py-8 bg-white text-gray-700 border-t border-gray-200" dir="ltr">
+    <div class="max-w-3xl mx-auto px-6 text-center text-sm">
+       <span id="year"></span>                        ٢٠٢٥ بروموتك ريفيرب®. جميع الحقوق محفوظة     ©.
+    </div>
+  </footer>
+
+<script>
+/* === PromoTech Cart Utilities (v1-AR) === */
+(function(){
+  const CART_KEY = 'promotech_cart_v1';
+  const SUMMARY_KEY = 'promotech_checkout_summary_v1';
+  const CURRENCY = 'USD';
+
+  function readCart(){ try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch(e){ return []; } }
+  function writeCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart||[])); updateCartCount(); }
+  function money(n){ return (CURRENCY==='USD'?'$':'') + (Number(n)||0).toFixed(2); }
+  function updateCartCount(){
+    const el = document.getElementById('cart-count');
+    if (!el) return;
+    const cart = readCart();
+    const count = cart.reduce((s,it)=> s + (Number(it.qty)||1), 0);
+    el.textContent = count;
+  }
+
+  function addToCart(name, price, img){
+    const cart = readCart();
+    const idx = cart.findIndex(it => it.name === name && Number(it.price) === Number(price));
+    if (idx >= 0){
+      cart[idx].qty = (cart[idx].qty||1) + 1;
+    } else {
+      cart.push({ name, price:Number(price), qty:1, img:img||'' });
+    }
+    writeCart(cart);
+  }
+
+  function updateVariantUI(key){
+    try{
+      const data = JSON.parse(document.getElementById('data-' + key).textContent);
+      const selStorage = document.getElementById('sel-storage-' + key).value;
+      const selColor   = document.getElementById('sel-color-' + key).value;
+      const match = data.find(x => x.storage === selStorage && x.color === selColor) || data[0];
+      const p = document.getElementById('price-' + key); if (p) p.textContent = money(match.price);
+      const im = document.getElementById('img-' + key); if (im && match.img) im.src = match.img;
+    }catch(e){}
+  }
+
+  function addVariantToCart(key, displayName){
+    try{
+      const data = JSON.parse(document.getElementById('data-' + key).textContent);
+      const selStorage = document.getElementById('sel-storage-' + key).value;
+      const selColor   = document.getElementById('sel-color-' + key).value;
+      const match = data.find(x => x.storage === selStorage && x.color === selColor) || data[0];
+      const baseTitle = displayName || document.querySelector('#img-'+key)?.alt || 'عنصر';
+      const name = `${baseTitle} — ${match.storage} — ${match.color}`;
+      addToCart(name, Number(match.price||0), match.img||'');
+    }catch(e){}
+  }
+
+  window.PromoCart = { readCart, writeCart, money, updateCartCount, addToCart, addVariantToCart, updateVariantUI, CART_KEY, SUMMARY_KEY };
+  document.addEventListener('DOMContentLoaded', updateCartCount);
+})();
+</script>
+
+</body>
+</html>

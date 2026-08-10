@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank You — Payment Received</title>
+  <style>
+    :root{
+      --bg: #0f172a;
+      --card: #0b1022;
+      --muted: #9aa4bf;
+      --ok: #22c55e;
+      --accent: #60a5fa;
+      --ring: rgba(96,165,250,.25);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:#ffffff;
+      background:#ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .card{
+      width:100%;
+      max-width:720px;
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02)) , var(--card);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      padding:128px 26px;
+      position:relative;
+      overflow:hidden;
+    }
+    .glow{
+      position:absolute; inset:-40px;
+      background: radial-gradient(400px 160px at 20% -10%, rgba(96,165,250,.15), transparent 50%);
+      pointer-events:none;
+      filter: blur(30px);
+    }
+    .header{
+      display:flex; gap:16px; align-items:center; margin-bottom:10px;
+    }
+    .tick{
+      display:inline-grid; place-items:center;
+      width:54px; height:54px; border-radius:50%;
+      background: rgba(34,197,94,.15);
+      border:1px solid rgba(34,197,94,.35);
+      box-shadow: inset 0 0 0 6px rgba(34,197,94,.08);
+      flex:0 0 auto;
+    }
+    .tick svg{ width:30px; height:30px; }
+    h1{ font-size:26px; margin:0; line-height:1.2; }
+    .sub{ margin:6px 0 18px; color: var(--muted); font-size:14px; }
+    .pills{ display:flex; flex-wrap:wrap; gap:8px; margin: 14px 0 6px; }
+    .pill{
+      font-size:13px; color:#dbe3ff;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(96,165,250,.08);
+      padding:8px 12px; border-radius:6px;
+    }
+    .note{
+      margin-top:14px;
+      padding:12px 14px;
+      border:1px dashed rgba(255,255,255,.15);
+      border-radius:12px;
+      font-size:13px;
+      color:#c7d2fe;
+      background:rgba(99,102,241,.07);
+    }
+    .actions{ margin-top:18px; display:flex; justify-content:center; gap:10px; }
+    .btn{
+      appearance:none; border:0; cursor:pointer;
+      border-radius:6px; padding:12px 18px; font-weight:700; font-size:15px;
+      background:#2563eb; color:#fff; box-shadow: 0 8px 22px rgba(37,99,235,.35);
+    }
+    .btn.outline{
+      background: transparent; color:#cbd5e1;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+    }
+    .foot{ margin-top:18px; font-size:12px; color:var(--muted); }
+    .ring{ position:absolute; inset:0; border-radius:18px; box-shadow: 0 0 0 1px var(--ring) inset; pointer-events:none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="glow"></div>
+    <div class="ring"></div>
+
+    <div class="header">
+      <div class="tick" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+      <div>
+        <h1>Thank you! Your payment is being verified.</h1>
+        <div class="sub">We’ve received your confirmation. Our team is notified and will review your transfer shortly.</div>
+      </div>
+    </div>
+
+    <div class="pills" id="pills"></div>
+
+    <div class="note">
+      You’ll get an update once the transaction is confirmed on the network. This usually takes a few minutes, but may vary by network congestion.
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="continueBtn">Done</button>
+      <button class="btn" onclick="window.location.href='mailto:free@promotech.coupons'">Contact Support</button>
+    </div>
+
+    <div class="foot">
+      Tip: keep this page open; if you provided a transaction/reference ID, support can match it faster.
+    </div>
+  </div>
+
+<script>
+  // Read URL params to show a neat summary (optional)
+  function qp(k){ return new URL(location.href).searchParams.get(k); }
+  const ctx = {
+    amount: qp('amount'),
+    network: qp('network'),
+    address: qp('address'),
+    orderId: qp('orderId'),
+    txid: qp('txid'),
+    continueTo: qp('continue') || qp('redirectTo') // support both keys
+  };
+
+  const pills = document.getElementById('pills');
+  function add(label, val){
+    if(!val) return;
+    const el = document.createElement('div');
+    el.className = 'pill';
+    el.textContent = label + ': ' + val;
+    pills.appendChild(el);
+  }
+  add('Amount', ctx.amount);
+  add('Network', ctx.network);
+  add('To', ctx.address ? (ctx.address.length>16? ctx.address.slice(0,8)+'…'+ctx.address.slice(-6) : ctx.address) : '');
+  add('Order', ctx.orderId);
+  add('TXID', ctx.txid);
+
+  document.getElementById('continueBtn').addEventListener('click', function(){
+    location.href = 'store.html';
+});
+  document.getElementById('homeBtn').addEventListener('click', function(){
+    location.href = '/';
+  });
+</script>
+</body>
+</html>

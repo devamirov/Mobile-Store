@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PromoTech Refurb – Shop (Rebuilt)</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    footer {
+      margin-top: auto;
+    }
+    .card { transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+    .coupons-btn-wrap {
+      top: 2mm;
+    }
+    .cart-btn {
+      padding: 0.35rem 0.75rem;
+    }
+    @media (min-width: 1024px) {
+      .coupons-btn-wrap {
+        top: 1mm;
+      }
+    }
+  </style>
+<style>
+.product-card img {
+  width: 100%;
+  max-width: 350px;
+  max-height: 350px;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+</style></head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+<!-- Buttons Positioned on Top of Header Image -->
+<div class="absolute top-0 left-0 z-30">
+
+<a href="index.html"
+   class="flex items-center bg-white text-sm text-blue-700 font-semibold px-3 py-1 rounded-full shadow hover:bg-gray-100 transition space-x-2">
+  <!-- Left Arrow Icon -->
+  <svg class="w-3.5 h-3.5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+       xmlns="http://www.w3.org/2000/svg">
+    <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span>Back</span>
+  <img alt="PromoTech Rewards" class="w-3.5 h-3.5 transform transition duration-700 ease-in-out hover:scale-105" src="lol.jpg"/>
+</a>
+</div>
+<!-- Coupons Button Positioned on Top Right -->
+<div class="coupons-btn-wrap absolute right-0 z-30">
+<a class="flex items-center bg-yellow-400 text-xs text-white font-semibold px-3 py-1 rounded-full shadow hover:bg-yellow-500 transition space-x-2 animate-pulse duration-300 ease-in-out" href="coupons.html">
+<span>🎟 Coupons</span>
+</a>
+</div>
+<!-- Header / Cart -->
+<header class="bg-white shadow">
+<div class="max-w-7xl mx-auto px-8 py-8 flex items-center justify-between">
+<h1 class="text-2xl font-extrabold">🛍 PromoTech Refurb® Store</h1>
+<div class="flex items-center gap-2 justify-end">
+<!-- Filter -->
+<label class="hidden sm:block text-sm font-semibold">Filter</label>
+<select class="border rounded-md px-2 py-0 text-xs h-8 leading-tight align-middle" id="categoryFilter" onchange="filterCategory()" style="font-size:12px;height:28px;line-height:20px;padding:2px 8px;-webkit-appearance:none;appearance:none;">
+<option value="all">All</option>
+<option value="iphone">iPhone</option>
+<option value="airpods">AirPods</option>
+<option value="macbook">MacBook</option>
+<option value="watch">Apple Watch</option>
+</select>
+<!-- Cart -->
+<a class="cart-btn relative inline-flex items-center bg-blue-600 text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-blue-700 ml-6 mr-0" href="cart.html">
+          🛒 <span class="ml-1">Cart</span>
+<span class="ml-1 inline-block bg-white text-blue-700 rounded-full px-2 py-0.5 text-xs font-bold" id="cart-count">0</span>
+</a>
+</div>
+</div>
+</header>
+<!-- Grid -->
+<main class="max-w-7xl mx-auto px-4 py-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="grid"><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone 14 Pro Max" class="w-full h-56 object-cover" src="iphone14promaxspaceblack.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone 14 Pro Max</h3><p class="text-gray-600 text-sm mb-2">512GB • Space Black • 98% Battery</p><div class="flex items-center justify-between"><span class="text-green-600 font-semibold">$839</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('iPhone 14 Pro Max', 839)">Buy Now</button></div></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone">
+<img alt="iPhone 14 Pro" class="w-full h-56 object-cover" src="iphone14pro.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">iPhone 14 Pro</h3>
+<p class="text-gray-600 text-sm mb-2">256GB • Deep Purple • 97% Battery</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">$629</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('iPhone 14 Pro', 629)">Buy Now</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone 14" class="w-full h-56 object-cover" id="img-iphone_14" src="iphone14.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone 14</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_14" onchange="updateVariantUI('iphone_14')"><option value="128GB">128GB</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_14" onchange="updateVariantUI('iphone_14')"><option value="Midnight">Midnight</option><option value="Product Red">Product Red</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_14">$0</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_14')">Buy Now</button></div><script id="data-iphone_14" type="application/json">[{"storage": "128GB", "color": "Midnight", "price": 524, "img": "iphone14.jpg"}, {"storage": "128GB", "color": "Product Red", "price": 524, "img": "iphone14productred.jpg"}]</script></div><script>document.addEventListener('DOMContentLoaded', function(){ updateVariantUI('iphone_14'); });</script></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone 13 Pro Max" class="w-full h-56 object-cover" src="iphone13promaxsilver.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone 13 Pro Max</h3><p class="text-gray-600 text-sm mb-2">512GB • Silver • 96% Battery</p><div class="flex items-center justify-between"><span class="text-green-600 font-semibold">$769</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('iPhone 13 Pro Max', 769)">Buy Now</button></div></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone 13 Pro" class="w-full h-56 object-cover" id="img-iphone_13_pro" src="iphone13graphite.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone 13 Pro</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_13_pro" onchange="updateVariantUI('iphone_13_pro')"><option value="128GB">128GB</option><option value="256GB">256GB</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_13_pro" onchange="updateVariantUI('iphone_13_pro')"><option value="Graphite">Graphite</option><option value="Sierra Blue">Sierra Blue</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_13_pro">$0</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_13_pro')">Buy Now</button></div><script id="data-iphone_13_pro" type="application/json">[{"storage": "128GB", "color": "Graphite", "price": 489, "img": "iphone13graphite.jpg"}, {"storage": "256GB", "color": "Sierra Blue", "price": 517, "img": "iphone13pro.jpg"}]</script></div><script>document.addEventListener('DOMContentLoaded', function(){ updateVariantUI('iphone_13_pro'); });</script></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone 13" class="w-full h-56 object-cover" src="iphone13starlight.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone 13</h3><p class="text-gray-600 text-sm mb-2">128GB • Starlight • 97% Battery</p><div class="flex items-center justify-between"><span class="text-green-600 font-semibold">$475</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('iPhone 13', 475)">Buy Now</button></div></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone 12 Pro Max" class="w-full h-56 object-cover" src="iphone12promaxpacificblue.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone 12 Pro Max</h3><p class="text-gray-600 text-sm mb-2">256GB • Pacific Blue • 94% Battery</p><div class="flex items-center justify-between"><span class="text-green-600 font-semibold">$629</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('iPhone 12 Pro Max', 629)">Buy Now</button></div></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone 12 Pro" class="w-full h-56 object-cover" id="img-iphone_12_pro" src="iphone12silver.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone 12 Pro</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_12_pro" onchange="updateVariantUI('iphone_12_pro')"><option value="128GB">128GB</option><option value="256GB">256GB</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_12_pro" onchange="updateVariantUI('iphone_12_pro')"><option value="Gold">Gold</option><option value="Silver">Silver</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_12_pro">$0</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_12_pro')">Buy Now</button></div><script id="data-iphone_12_pro" type="application/json">[{"storage": "128GB", "color": "Silver", "price": 391, "img": "iphone12silver.jpg"}, {"storage": "256GB", "color": "Gold", "price": 419, "img": "iphone12gold.jpg"}]</script></div><script>document.addEventListener('DOMContentLoaded', function(){ updateVariantUI('iphone_12_pro'); });</script></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone 12" class="w-full h-56 object-cover" id="img-iphone_12" src="iphone12white.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone 12</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_12" onchange="updateVariantUI('iphone_12')"><option value="128GB">128GB</option><option value="256GB">256GB</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_12" onchange="updateVariantUI('iphone_12')"><option value="Black">Black</option><option value="White">White</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_12">$0</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_12')">Buy Now</button></div><script id="data-iphone_12" type="application/json">[{"storage": "128GB", "color": "White", "price": 419, "img": "iphone12white.jpg"}, {"storage": "256GB", "color": "Black", "price": 454, "img": "iphone12black.jpg"}]</script></div><script>document.addEventListener('DOMContentLoaded', function(){ updateVariantUI('iphone_12'); });</script></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone 11 Pro" class="w-full h-56 object-cover" id="img-iphone_11_pro" src="iphone11gray.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone 11 Pro</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_11_pro" onchange="updateVariantUI('iphone_11_pro')"><option value="128GB">128GB</option><option value="256GB">256GB</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_11_pro" onchange="updateVariantUI('iphone_11_pro')"><option value="Midnight Green">Midnight Green</option><option value="Space Gray">Space Gray</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_11_pro">$0</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_11_pro')">Buy Now</button></div><script id="data-iphone_11_pro" type="application/json">[{"storage": "128GB", "color": "Space Gray", "price": 321, "img": "iphone11gray.jpg"}, {"storage": "256GB", "color": "Midnight Green", "price": 342, "img": "iphone11green.jpg"}]</script></div><script>document.addEventListener('DOMContentLoaded', function(){ updateVariantUI('iphone_11_pro'); });</script></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone 11" class="w-full h-56 object-cover" id="img-iphone_11" src="iphone11black.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone 11</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_11" onchange="updateVariantUI('iphone_11')"><option value="128GB">128GB</option><option value="256GB">256GB</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_11" onchange="updateVariantUI('iphone_11')"><option value="(PRODUCT)RED">(PRODUCT)RED</option><option value="Black">Black</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_11">$0</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_11')">Buy Now</button></div><script id="data-iphone_11" type="application/json">[{"storage": "128GB", "color": "Black", "price": 349, "img": "iphone11black.jpg"}, {"storage": "256GB", "color": "(PRODUCT)RED", "price": 391, "img": "iphone11productred.jpg"}]</script></div><script>document.addEventListener('DOMContentLoaded', function(){ updateVariantUI('iphone_11'); });</script></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone XS Max" class="w-full h-56 object-cover" id="img-iphone_xs_max" src="iphonexsmaxsilver.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone XS Max</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_xs_max" onchange="updateVariantUI('iphone_xs_max')"><option value="256GB">256GB</option><option value="512GB">512GB</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_xs_max" onchange="updateVariantUI('iphone_xs_max')"><option value="Silver">Silver</option><option value="Space Gray">Space Gray</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_xs_max">$0</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_xs_max')">Buy Now</button></div><script id="data-iphone_xs_max" type="application/json">[{"storage": "256GB", "color": "Silver", "price": 314, "img": "iphonexsmaxsilver.jpg"}, {"storage": "512GB", "color": "Space Gray", "price": 335, "img": "iphonexsmaxspacegray.jpg"}]</script></div><script>document.addEventListener('DOMContentLoaded', function(){ updateVariantUI('iphone_xs_max'); });</script></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone XS" class="w-full h-56 object-cover" id="img-iphone_xs" src="iphonexssilver.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone XS</h3><div class="flex items-center gap-2 mb-2"><select class="border rounded px-2 py-1 text-sm mr-2" id="sel-storage-iphone_xs" onchange="updateVariantUI('iphone_xs')"><option value="128GB">128GB</option><option value="256GB">256GB</option></select><select class="border rounded px-2 py-1 text-sm" id="sel-color-iphone_xs" onchange="updateVariantUI('iphone_xs')"><option value="Gold">Gold</option><option value="Silver">Silver</option></select></div><div class="flex items-center justify-between"><span class="text-green-600 font-semibold" id="price-iphone_xs">$0</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addVariantToCart('iphone_xs')">Buy Now</button></div><script id="data-iphone_xs" type="application/json">[{"storage": "128GB", "color": "Silver", "price": 258, "img": "iphonexssilver.jpg"}, {"storage": "256GB", "color": "Gold", "price": 279, "img": "iphonexs.jpg"}]</script></div><script>document.addEventListener('DOMContentLoaded', function(){ updateVariantUI('iphone_xs'); });</script></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone SE 2022" class="w-full h-56 object-cover" src="iphonese2022midnight.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone SE 2022</h3><p class="text-gray-600 text-sm mb-2">128GB • Midnight • 95% Battery</p><div class="flex items-center justify-between"><span class="text-green-600 font-semibold">$279</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('iPhone SE 2022', 279)">Buy Now</button></div></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="iphone"><img alt="iPhone SE 2020" class="w-full h-56 object-cover" src="iphonese2020productred.jpg"/><div class="p-4"><h3 class="text-lg font-bold">iPhone SE 2020</h3><p class="text-gray-600 text-sm mb-2">256GB • Product Red • 92% Battery</p><div class="flex items-center justify-between"><span class="text-green-600 font-semibold">$251</span><button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('iPhone SE 2020', 251)">Buy Now</button></div></div></div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="airpods">
+<img alt="AirPods 2nd Gen" class="w-full h-56 object-cover" src="airpods.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">AirPods (2nd Gen)</h3>
+<p class="text-gray-600 text-sm mb-2">Original • Cleaned &amp; Tested • Wireless Case</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">$90</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('AirPods (2nd Gen)', 90)">Buy Now</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="airpods">
+<img alt="AirPods Pro" class="w-full h-56 object-cover" src="airpodspro.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">AirPods Pro</h3>
+<p class="text-gray-600 text-sm mb-2">ANC • Excellent condition • MagSafe</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">$125</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('AirPods Pro', 125)">Buy Now</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="macbook">
+<img alt="MacBook Pro 13" class="w-full h-56 object-cover" src="macbookpro.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">MacBook Pro</h3>
+<p class="text-gray-600 text-sm mb-2">13” • 2020 • i5 • 8GB RAM • 256GB SSD</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">$664</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('MacBook Pro 13 (2020)', 664)">Buy Now</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="macbook">
+<img alt="MacBook Air M1" class="w-full h-56 object-cover" src="macbookair.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">MacBook Air</h3>
+<p class="text-gray-600 text-sm mb-2">M1 • 2020 • 8GB RAM • 256GB SSD</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">$629</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('MacBook Air M1 (2020)', 629)">Buy Now</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="watch">
+<img alt="Apple Watch Series 8" class="w-full h-56 object-cover" src="watch8.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">Apple Watch Series 8</h3>
+<p class="text-gray-600 text-sm mb-2">45mm • GPS + Cellular • Black</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">$300</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('Apple Watch Series 8', 300)">Buy Now</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="watch">
+<img alt="Apple Watch SE" class="w-full h-56 object-cover" src="watchse.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">Apple Watch SE</h3>
+<p class="text-gray-600 text-sm mb-2">40mm • GPS • Silver</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">$209</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('Apple Watch SE', 209)">Buy Now</button>
+</div>
+</div>
+</div><div class="card bg-white rounded-lg overflow-hidden shadow product-card" data-category="watch">
+<img alt="Apple Watch Series 6" class="w-full h-56 object-cover" src="watch6.jpg"/>
+<div class="p-4">
+<h3 class="text-lg font-bold">Apple Watch Series 6</h3>
+<p class="text-gray-600 text-sm mb-2">44mm • GPS • Blue</p>
+<div class="flex items-center justify-between">
+<span class="text-green-600 font-semibold">$244</span>
+<button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-blue-700" onclick="addToCart('Apple Watch Series 6', 244)">Buy Now</button>
+</div>
+</div>
+</div></div>
+<!-- Checkout Bar -->
+<div class="mt-10 flex flex-col sm:flex-row items-center justify-between bg-white border rounded-lg p-4" id="cart">
+<div class="text-sm text-gray-700">
+<strong>Cart Items:</strong> <span id="cart-items">0</span> •
+        <strong>Total:</strong> $<span id="cart-total">0</span>
+</div>
+<div class="mt-3 sm:mt-0 space-x-3">
+<a class="inline-block bg-green-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-green-700" href="cart.html">Checkout</a>
+<button class="inline-block bg-red-200 text-red-800 px-5 py-2 rounded-full text-sm font-semibold hover:bg-red-300" onclick="clearCart()">Clear Cart</button>
+</div>
+</div>
+</main>
+<script>
+    // --- Persistent cart via localStorage ---
+    const CART_KEY = 'promotech_cart_v1';
+
+    function getCart(){
+      try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+      catch { return []; }
+    }
+    function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+    function cartCount(){ return getCart().reduce((n,i)=>n + i.qty, 0); }
+    function cartTotal(){ return getCart().reduce((s,i)=>s + i.price * i.qty, 0); }
+
+    function updateCartUI(){
+      const count = cartCount();
+      const total = cartTotal();
+      const $count = document.getElementById('cart-count');
+      const $items = document.getElementById('cart-items');
+      const $total = document.getElementById('cart-total');
+      if($count) $count.textContent = count;
+      if($items) $items.textContent = count;
+      if($total) $total.textContent = total.toFixed(2);
+      // Also store a summary for checkout page
+      const payload = { items: getCart(), subtotal: total, tax: total * 0.11, currency: 'USD' };
+      localStorage.setItem('promotech_checkout_summary_v1', JSON.stringify({ ...payload, total: payload.subtotal + payload.tax }));
+    }
+
+    function showAddedToCartToast(){
+      const msg = document.createElement('div');
+      msg.textContent = 'Product added to cart';
+      msg.setAttribute('role','status');
+      msg.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#059669;color:white;padding:12px 20px;border-radius:9999px;font-size:14px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,0.2);z-index:9999;animation:promoToast 0.3s ease;';
+      document.body.appendChild(msg);
+      setTimeout(function(){ msg.remove(); }, 2500);
+    }
+    document.head.appendChild(document.createElement('style')).textContent = '@keyframes promoToast{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}';
+
+    function addToCart(name, price){
+      const cart = getCart();
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+      const idx = cart.findIndex(i => i.id === id && i.price === price);
+      if(idx >= 0) cart[idx].qty += 1;
+      else cart.push({ id, name, price, qty: 1 });
+      saveCart(cart);
+      updateCartUI();
+      showAddedToCartToast();
+    }
+
+    function clearCart(){
+      localStorage.removeItem(CART_KEY);
+      localStorage.removeItem('promotech_checkout_summary_v1');
+      updateCartUI();
+    }
+
+    function filterCategory(){
+      const selected = document.getElementById('categoryFilter').value;
+      document.querySelectorAll('.product-card').forEach(card => {
+        const cat = card.getAttribute('data-category');
+        card.style.display = (selected === 'all' || selected === cat) ? 'block' : 'none';
+      });
+    }
+
+    // Initialize UI on load
+    document.addEventListener('DOMContentLoaded', updateCartUI);
+  </script>
+<script>
+// --- Variant helpers ---
+function findVariant(variants, storage, color){
+  return variants.find(v => v.storage === storage && v.color === color);
+}
+function updateVariantUI(key){
+  const variants = JSON.parse(document.getElementById(`data-${key}`).textContent);
+  const storage = document.getElementById(`sel-storage-${key}`).value;
+  const color = document.getElementById(`sel-color-${key}`).value;
+  const v = findVariant(variants, storage, color) || variants[0];
+  const priceEl = document.getElementById(`price-${key}`);
+  const imgEl = document.getElementById(`img-${key}`);
+  if(priceEl) priceEl.textContent = `$${v.price}`;
+  if(imgEl && v.img) imgEl.src = v.img;
+}
+function addVariantToCart(key){
+  const variants = JSON.parse(document.getElementById(`data-${key}`).textContent);
+  const storage = document.getElementById(`sel-storage-${key}`).value;
+  const color = document.getElementById(`sel-color-${key}`).value;
+  const v = findVariant(variants, storage, color) || variants[0];
+  const name = `${key.replaceAll('_',' ').replace(/^./, c=>c.toUpperCase())} (${v.storage} • ${v.color})`;
+  addToCart(name, v.price);
+}
+// Initialize all variant cards
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[id^=data-]').forEach(n => updateVariantUI(n.id.replace('data-','')));
+});
+</script>
+<footer class="mt-auto py-8 bg-white text-gray-700 border-t border-gray-200">
+    <div class="max-w-3xl mx-auto px-6 text-center text-sm">
+      © <span id="year"></span> PromoTech Refurb® — All rights reserved.
+    </div>
+  </footer>
+
+<script>
+/* === PromoTech Cart Utilities (v1) === */
+(function(){
+  const CART_KEY = 'promotech_cart_v1';
+  const SUMMARY_KEY = 'promotech_checkout_summary_v1';
+  const CURRENCY = 'USD';
+
+  // Public on window to reuse across pages
+  function readCart(){ try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch(e){ return []; } }
+  function writeCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart||[])); updateCartCount(); }
+  function money(n){ return (CURRENCY==='USD'?'$':'') + (Number(n)||0).toFixed(2); }
+  function updateCartCount(){
+    const el = document.getElementById('cart-count');
+    if (!el) return;
+    const cart = readCart();
+    const count = cart.reduce((s,it)=> s + (Number(it.qty)||1), 0);
+    el.textContent = count;
+  }
+
+  // Add simple item
+  function addToCart(name, price, img){
+    const cart = readCart();
+    const idx = cart.findIndex(it => it.name === name && Number(it.price) === Number(price));
+    if (idx >= 0){
+      cart[idx].qty = (cart[idx].qty||1) + 1;
+    } else {
+      cart.push({ name, price:Number(price), qty:1, img:img||'' });
+    }
+    writeCart(cart);
+    // Optional toast
+    try{ if (window.alertAdded!==false){ /* no-op */ } }catch{}
+  }
+
+  // Variant helpers for store.html
+  function updateVariantUI(key){
+    try{
+      const data = JSON.parse(document.getElementById('data-' + key).textContent);
+      const selStorage = document.getElementById('sel-storage-' + key).value;
+      const selColor   = document.getElementById('sel-color-' + key).value;
+      const match = data.find(x => x.storage === selStorage && x.color === selColor) || data[0];
+      // Price label
+      const p = document.getElementById('price-' + key); if (p) p.textContent = money(match.price);
+      // Image swap
+      const im = document.getElementById('img-' + key); if (im && match.img) im.src = match.img;
+    }catch(e){ /* ignore */ }
+  }
+
+  function addVariantToCart(key, displayName){
+    try{
+      const data = JSON.parse(document.getElementById('data-' + key).textContent);
+      const selStorage = document.getElementById('sel-storage-' + key).value;
+      const selColor   = document.getElementById('sel-color-' + key).value;
+      const match = data.find(x => x.storage === selStorage && x.color === selColor) || data[0];
+      const baseTitle = displayName || document.querySelector('#img-'+key)?.alt || 'Item';
+      const name = `${baseTitle} — ${match.storage} — ${match.color}`;
+      addToCart(name, Number(match.price||0), match.img||'');
+    }catch(e){
+      console.warn('Variant add failed', e);
+    }
+  }
+
+  // Expose
+  window.PromoCart = { readCart, writeCart, money, updateCartCount, addToCart, addVariantToCart, updateVariantUI, CART_KEY, SUMMARY_KEY };
+
+  // Init count on every page
+  document.addEventListener('DOMContentLoaded', updateCartCount);
+})();
+</script>
+
+
+<script>
+// Optional: after clicking "Buy Now", offer quick link to cart
+(function(){
+  document.addEventListener('click', function(ev){
+    const btn = ev.target.closest('button');
+    if (!btn) return;
+    if (btn.textContent && btn.textContent.toLowerCase().includes('buy now')){
+      // flash count bubble (subtle UX)
+      const badge = document.getElementById('cart-count');
+      if (badge){
+        badge.style.transform = 'scale(1.2)';
+        setTimeout(()=>badge.style.transform='scale(1)', 180);
+      }
+    }
+  });
+})();
+</script>
+
+</body></html>

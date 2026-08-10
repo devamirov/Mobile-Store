@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PromoTech Refurb® — Login to Continue</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .glass { background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); }
+    .card { transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,.15); }
+    footer { margin-top: auto; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-rose-50 text-gray-800">
+  
+  <header class="bg-white shadow">
+    <div class="max-w-6xl mx-auto px-6 py-6 flex items-center">
+      
+      <!-- Left: Return to Store button -->
+      <a href="cart.html" class="inline-flex items-center bg-white text-sm text-blue-700 font-bold px-0.5 py-0.5 rounded-full shadow hover:bg-gray-100 transition space-x-0 animate-pulse duration-300 ease-in-out">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Return To Cart</span>
+      </a>
+
+
+      <!-- Right: Branding + Logo, forced on one line, tiny gap, flush right -->
+      <div class="ml-auto flex items-center whitespace-nowrap">
+        <span class="text-xl font-extrabold">PromoTech Refurb®</span><img src="lol.jpg" alt="" class="w-7 h-7 ml-0.5 align-middle">
+      </div>
+      
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 py-6">
+    <section class="text-center mb-8">
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Login to continue to checkout</h1>
+      <p class="text-gray-600 mt-2">Choose a secure sign-in option. You’ll be redirected back to complete your payment.</p>
+    </section>
+
+    <!-- Boxes container -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <!-- Apple box -->
+      <a href="apple-en.html" class="card glass border rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-lg">
+        <div class="w-12 h-12 flex items-center justify-center rounded-full bg-black text-white mb-3">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" class="w-6 h-6 filter invert">
+        </div>
+        <div class="text-lg font-bold">Log in with Apple</div>
+        <div class="text-sm text-gray-600 mt-1">Use your Apple ID for a quick, secure sign-in.</div>
+        <span class="mt-4 inline-flex items-center px-4 py-2 bg-white border-2 border-gray-900 text-gray-800 rounded-md font-semibold">Continue</span>
+      </a>
+
+      <!-- Google box -->
+      <a href="google-en.html" class="card glass border rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-lg">
+        <div class="w-12 h-12 flex items-center justify-center rounded-full bg-white border-2 border-blue-600 text-blue-600 mb-3">
+          <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" class="w-6 h-6">
+        </div>
+        <div class="text-lg font-bold">Log in with Google</div>
+        <div class="text-sm text-gray-600 mt-1">Use your Google account to continue securely.</div>
+        <span class="mt-4 inline-flex items-center px-4 py-2 bg-white border-2 border-blue-600 text-blue-600 rounded-md font-semibold">Continue</span>
+      </a>
+    </div>
+
+    <p class="text-xs text-gray-500 mt-6 text-center">
+      By continuing, you agree to our <a href="#" class="underline">Terms</a> and <a href="#" class="underline">Privacy Policy</a>.
+    </p>
+  </main>
+
+  <footer class="mt-auto py-8">
+    <div class="max-w-3xl mx-auto px-6 text-center text-gray-500 text-sm">
+      © <span id="year"></span> PromoTech Refurb® — All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // TIP: Replace the "apple" and "google" hrefs with your actual OAuth endpoints.
+  </script>
+</body>
+</html>

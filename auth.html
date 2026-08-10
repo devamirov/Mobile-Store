@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In / Sign Up - PromoTech Refurb®</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    h1, h2, h3 { font-family: 'Orbitron', sans-serif; }
+    .glossy { box-shadow: inset 0 0 8px rgba(255,255,255,0.4); }
+    .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-gradient-to-tr from-blue-300 via-white to-blue-300 text-gray-800 min-h-screen flex items-center justify-center">
+
+  <!-- Back Button (Dynamic) -->
+  <div class="absolute top-4 left-4 z-30">
+    <a id="backButton" href="giveaway.html" class="flex items-center bg-white text-sm text-blue-700 font-semibold px-2 py-1 rounded-full shadow hover:bg-gray-100 transition space-x-2 animate-pulse duration-300 ease-in-out">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      <span id="backButtonText">Back to Giveaway</span>
+      <img src="lol.jpg" alt="PromoTech Rewards" class="w-4 h-4 transform transition duration-700 ease-in-out hover:scale-105 animate-fade-in animate-pulse">
+    </a>
+  </div>
+  
+  <script>
+    // Function to update back button - check URL immediately
+    (function() {
+      function setBackButton() {
+        try {
+          const search = window.location.search || '';
+          const urlParams = new URLSearchParams(search);
+          const fromParam = urlParams.get('from');
+          const fullUrl = window.location.href;
+          const referrer = document.referrer || '';
+          
+          // Multiple checks to ensure we catch it
+          const fromCart = fromParam === 'cart' || 
+                           search.indexOf('from=cart') !== -1 ||
+                           fullUrl.indexOf('from=cart') !== -1 ||
+                           fullUrl.indexOf('&from=cart') !== -1 ||
+                           referrer.indexOf('cart.html') !== -1;
+          
+          const backButton = document.getElementById('backButton');
+          const backButtonText = document.getElementById('backButtonText');
+          
+          if (backButton && backButtonText) {
+            if (fromCart) {
+              backButton.setAttribute('href', 'store.html');
+              backButtonText.textContent = 'Back to Store';
+              backButtonText.innerHTML = 'Back to Store';
+            } else {
+              backButton.setAttribute('href', 'giveaway.html');
+              backButtonText.textContent = 'Back to Giveaway';
+              backButtonText.innerHTML = 'Back to Giveaway';
+            }
+          }
+        } catch(e) {
+          console.error('Error setting back button:', e);
+        }
+      }
+      
+      // Run immediately
+      setBackButton();
+      
+      // Run when DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setBackButton);
+      } else {
+        setBackButton();
+      }
+      
+      // Run on window load as backup
+      window.addEventListener('load', setBackButton);
+      
+      // Run after delays as final backup
+      setTimeout(setBackButton, 10);
+      setTimeout(setBackButton, 50);
+      setTimeout(setBackButton, 100);
+      setTimeout(setBackButton, 200);
+      setTimeout(setBackButton, 500);
+    })();
+  </script>
+
+  <!-- Main Auth Container -->
+  <div class="max-w-md w-full mx-4">
+    <div class="bg-white rounded-lg shadow-lg p-8 fade-in">
+      <!-- Logo and Title -->
+      <div class="text-center mb-8">
+        <img src="lol.jpg" alt="PromoTech" class="w-16 h-16 mx-auto mb-4 rounded-full glossy">
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">Welcome to PromoTech Refurb®</h1>
+        <p class="text-gray-600">Sign in to your account or create a new one</p>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="flex mb-6 bg-gray-100 rounded-lg p-1">
+        <button id="loginTab" class="flex-1 py-2 px-4 rounded-md font-semibold transition duration-300 bg-blue-600 text-white">
+          Sign In
+        </button>
+        <button id="signupTab" class="flex-1 py-2 px-4 rounded-md font-semibold transition duration-300 text-gray-600 hover:text-blue-600">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
+          <input type="email" id="loginEmail" name="email" required 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                 placeholder="Enter your email">
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+          <input type="password" id="loginPassword" name="password" required 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                 placeholder="Enter your password">
+        </div>
+        <div class="flex items-center justify-between">
+          <label class="flex items-center">
+            <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+            <span class="ml-2 text-sm text-gray-600">Remember me</span>
+          </label>
+          <a href="#" class="text-sm text-blue-600 hover:text-blue-800 transition duration-300">Forgot password?</a>
+        </div>
+        <button type="submit" 
+                class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Sign Up Form (Hidden by default) -->
+      <form id="signupForm" class="space-y-4 hidden">
+        <div>
+          <label for="signupName" class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
+          <input type="text" id="signupName" name="name" required 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                 placeholder="Enter your full name">
+        </div>
+        <div>
+          <label for="signupEmail" class="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
+          <input type="email" id="signupEmail" name="email" required 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                 placeholder="Enter your email">
+        </div>
+        <div>
+          <label for="signupPassword" class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+          <input type="password" id="signupPassword" name="password" required 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                 placeholder="Create a password">
+        </div>
+        <div>
+          <label for="confirmPassword" class="block text-sm font-semibold text-gray-700 mb-1">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" required 
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-300"
+                 placeholder="Confirm your password">
+        </div>
+        <div class="flex items-center">
+          <input type="checkbox" id="termsCheck" required class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+          <label for="termsCheck" class="ml-2 text-sm text-gray-600">
+            I agree to the <a href="#" class="text-blue-600 hover:text-blue-800">Terms of Service</a> and <a href="#" class="text-blue-600 hover:text-blue-800">Privacy Policy</a>
+          </label>
+        </div>
+        <button type="submit" 
+                class="w-full bg-green-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-green-700 transition duration-300 transform hover:scale-105">
+          Create Account
+        </button>
+      </form>
+
+      <!-- Error/Success Messages -->
+      <div id="messageBox" class="mt-4 hidden">
+        <div id="messageContent" class="p-3 rounded-lg text-sm font-medium"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching functionality
+    const loginTab = document.getElementById('loginTab');
+    const signupTab = document.getElementById('signupTab');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const messageBox = document.getElementById('messageBox');
+    const messageContent = document.getElementById('messageContent');
+
+    function switchTab(tab) {
+      if (tab === 'login') {
+        loginTab.classList.add('bg-blue-600', 'text-white');
+        loginTab.classList.remove('text-gray-600');
+        signupTab.classList.remove('bg-blue-600', 'text-white');
+        signupTab.classList.add('text-gray-600');
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+      } else {
+        signupTab.classList.add('bg-blue-600', 'text-white');
+        signupTab.classList.remove('text-gray-600');
+        loginTab.classList.remove('bg-blue-600', 'text-white');
+        loginTab.classList.add('text-gray-600');
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      }
+      hideMessage();
+    }
+
+    function showMessage(message, type = 'error') {
+      messageContent.textContent = message;
+      messageContent.className = `p-3 rounded-lg text-sm font-medium ${
+        type === 'error' ? 'bg-red-100 text-red-800 border border-red-200' : 'bg-green-100 text-green-800 border border-green-200'
+      }`;
+      messageBox.classList.remove('hidden');
+    }
+
+    function hideMessage() {
+      messageBox.classList.add('hidden');
+    }
+
+    // Event listeners
+    loginTab.addEventListener('click', () => switchTab('login'));
+    signupTab.addEventListener('click', () => switchTab('signup'));
+
+    // Auto-select tab based on URL params
+    const initialParams = new URLSearchParams(window.location.search);
+    const defaultTab = initialParams.get('tab');
+    if (defaultTab === 'signup') {
+      switchTab('signup');
+    } else {
+      switchTab('login');
+    }
+
+    // Form submissions
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      // Simple validation
+      if (!email || !password) {
+        showMessage('Please fill in all fields');
+        return;
+      }
+
+      // Simulate login process
+      showMessage('Signing you in...', 'success');
+      setTimeout(() => {
+        // Store login status
+        sessionStorage.setItem('auth_status', 'authenticated');
+        sessionStorage.setItem('user_email', email);
+        sessionStorage.setItem('user_name', email.split('@')[0]);
+ 
+        // Check if user came from cart (checkout flow) - check URL params FIRST
+        const urlParams = new URLSearchParams(window.location.search);
+        const referrer = document.referrer;
+        const fromCart = urlParams.get('from') === 'cart' || 
+                         urlParams.has('amount') || 
+                         urlParams.has('currency') || 
+                         referrer.includes('cart.html');
+        
+        // Only use post_login_redirect if actually from cart
+        if (fromCart) {
+          const redirectPref = (() => {
+            try {
+              const fromSession = sessionStorage.getItem('post_login_redirect');
+              if (fromSession) {
+                sessionStorage.removeItem('post_login_redirect');
+                localStorage.removeItem('post_login_redirect');
+                return fromSession;
+              }
+              const fromLocal = localStorage.getItem('post_login_redirect');
+              if (fromLocal) {
+                localStorage.removeItem('post_login_redirect');
+                return fromLocal;
+              }
+            } catch (err) {
+              console.warn('post_login_redirect lookup failed', err);
+            }
+            return null;
+          })();
+          
+          if (redirectPref) {
+            window.location.href = redirectPref;
+            return;
+          }
+          
+          // Fallback: redirect to checkout
+          window.location.href = 'checkout.html?' + urlParams.toString();
+        } else {
+          // From giveaway - redirect to raffle
+          window.location.href = 'raffle.html';
+        }
+      }, 1500);
+    });
+
+    signupForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const termsChecked = document.getElementById('termsCheck').checked;
+
+      // Validation
+      if (!name || !email || !password || !confirmPassword) {
+        showMessage('Please fill in all fields');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage('Passwords do not match');
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage('Password must be at least 6 characters long');
+        return;
+      }
+
+      if (!termsChecked) {
+        showMessage('Please agree to the Terms of Service and Privacy Policy');
+        return;
+      }
+
+      // Simulate signup process
+      showMessage('Creating your account...', 'success');
+      setTimeout(() => {
+        // Store signup status
+        sessionStorage.setItem('auth_status', 'authenticated');
+        sessionStorage.setItem('user_email', email);
+        sessionStorage.setItem('user_name', name);
+ 
+        // Check if user came from cart (checkout flow) - check URL params FIRST
+        const urlParams = new URLSearchParams(window.location.search);
+        const referrer = document.referrer;
+        const fromCart = urlParams.get('from') === 'cart' || 
+                         urlParams.has('amount') || 
+                         urlParams.has('currency') || 
+                         referrer.includes('cart.html');
+        
+        // Only use post_login_redirect if actually from cart
+        if (fromCart) {
+          const redirectPref = (() => {
+            try {
+              const fromSession = sessionStorage.getItem('post_login_redirect');
+              if (fromSession) {
+                sessionStorage.removeItem('post_login_redirect');
+                localStorage.removeItem('post_login_redirect');
+                return fromSession;
+              }
+              const fromLocal = localStorage.getItem('post_login_redirect');
+              if (fromLocal) {
+                localStorage.removeItem('post_login_redirect');
+                return fromLocal;
+              }
+            } catch (err) {
+              console.warn('post_login_redirect lookup failed', err);
+            }
+            return null;
+          })();
+          
+          if (redirectPref) {
+            window.location.href = redirectPref;
+            return;
+          }
+          
+          // Fallback: redirect to checkout
+          window.location.href = 'checkout.html?' + urlParams.toString();
+        } else {
+          // From giveaway - redirect to raffle
+          window.location.href = 'raffle.html';
+        }
+      }, 1500);
+    });
+
+    // Initialize fade-in animations
+    const fadeIns = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    fadeIns.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

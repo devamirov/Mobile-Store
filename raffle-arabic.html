@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giveaway Entry – PromoTech</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800 p-6">
+  <section class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-lg">
+    <p class="font-bold">الخطوة ٢ 👇🏻</p>
+    <h2 class="text-2xl font-bold mb-4">🎬 شاهد هذا الإعلان القصير:</h2>
+    <video controls class="w-full rounded-md shadow mb-6">
+      <source src="apple.mp4" type="video/MP4">
+      Your browser does not support the video tag.
+    </video>
+     <p class="font-bold">الخطوة ٣ 👇🏻</p>
+    <div class="bg-gray-100 p-4 rounded-lg mb-6">
+      <p class="mb-2 font-semibold">📊 استبيان سريع: أي علامة تجارية تفضل؟</p>
+      <label class="block mb-2">
+        <input type="radio" name="poll" class="mr-2"> آبل
+      </label>
+      <label class="block">
+        <input type="radio" name="poll" class="mr-2"> سامسونج
+      </label>
+    </div>
+
+    
+    <p class="font-bold mt-6">الخطوة ٤ 👇🏻</p>
+    <div class="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-200" dir="rtl">
+      <div class="mb-4">
+        <label for="fullNameAr" class="block text-sm font-semibold mb-1">الاسم الكامل <span class="text-red-600">*</span></label>
+        <input id="fullNameAr" type="text" class="w-full border rounded-md px-3 py-2" placeholder="جوزيف خوري" required>
+      </div>
+      <div class="mb-4">
+        <label for="countryAr" class="block text-sm font-semibold mb-1">الدولة <span class="text-red-600">*</span></label>
+        <input id="countryAr" type="text" class="w-full border rounded-md px-3 py-2" placeholder="لبنان" required>
+      </div>
+      <div class="mb-4">
+        <label for="fbFieldAr" class="block text-sm font-semibold mb-1">اسم مستخدم فيسبوك<span class="text-red-600">*</span></label>
+        <input id="fbFieldAr" type="text" class="w-full border rounded-md px-3 py-2" placeholder="@username / البريد / +961..." required>
+      </div>
+      <div class="mb-2">
+        <label for="igFieldAr"
+      </div>
+<div class="mb-2">
+        <label for="ttFieldAr" class="block text-sm font-semibold mb-1">اسم مستخدم تيك توك<span class="text-red-600">*</span></label>
+        <input id="ttFieldAr" type="text" class="w-full border rounded-md px-3 py-2" placeholder="@username / البريد / +961...">
+        
+      </div>
+      <div class="mb-2">
+        <label for="igFieldAr" class="block text-sm font-semibold mb-1">اسم مستخدم إنستغرام<span class="text-red-600">*</span></label>
+        <input id="igFieldAr" type="text" class="w-full border rounded-md px-3 py-2" placeholder="@username / البريد / +961..." required>
+      </div>
+      <p class="text-xs text-gray-500 mt-2">سنستخدم هذه المعلومات فقط للتواصل مع الفائز.</p>
+      <p class="text-xs text-gray-500 mt-2">يمكنك ملء حقل واحد فقط من حقول وسائل التواصل الاجتماعي (الوسيلة الأكثر استخداماً).</p>
+    </div>
+
+    <button 
+      class="bg-blue-600 hover:bg-blue-700 text-white py-3 w-full rounded-lg font-semibold"
+      id="raffleSubmitBtnAr">
+       أرسل لكي تشارك في السحب
+    </button>
+  </section>
+
+
+
+
+<script>
+  // التحقق من حالة المصادقة
+  (function() {
+    const authStatus = sessionStorage.getItem('auth_status');
+    
+    if (!authStatus || authStatus !== 'authenticated') {
+      // المستخدم غير مصادق عليه، إعادة توجيه إلى صفحة السحب
+      alert('يرجى تسجيل الدخول أولاً للدخول في السحب!');
+      window.location.href = 'giveaway-arabic.html';
+      return;
+    }
+    
+    // عرض رسالة ترحيب إذا كان المستخدم مصادقاً عليه
+    const userName = sessionStorage.getItem('user_name');
+    if (userName) {
+      console.log('مرحباً بعودتك، ' + userName + '!');
+    }
+  })();
+
+  (function(){
+    const btn = document.getElementById('raffleSubmitBtnAr');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      const fullName = document.getElementById('fullNameAr')?.value.trim();
+      const country  = document.getElementById('countryAr')?.value.trim();
+      const fb       = document.getElementById('fbFieldAr')?.value.trim();
+      const ig       = document.getElementById('igFieldAr')?.value.trim();
+      const tt       = document.getElementById('ttFieldAr')?.value.trim();
+
+      let missing = [];
+      if (!fullName) missing.push('الاسم الكامل');
+      if (!country) missing.push('الدولة');
+      if (!fb && !ig && !tt) missing.push('فيسبوك أو إنستغرام أو تيك توك');
+
+      if (missing.length){
+        alert('يرجى ملء: ' + missing.join('، '));
+        return;
+      }
+      try { sessionStorage.setItem('raffle_contact_ar', JSON.stringify({ fullName, country, fb, ig, tt })); } catch(e){}
+      window.location.href = 'success-arabic.html';
+    });
+  })();
+</script>
+
+
+
+</body>
+</html>

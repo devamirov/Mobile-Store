@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تم بنجاح</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 0; text-align: center; direction: rtl; }
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px; /* Mirrored for RTL */
+    background-color: #f8f8f8;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: background-color 0.3s;
+  }
+  .close-btn:hover {
+    background-color: #e0e0e0;
+  }
+</style>
+</head>
+<body>
+<a href="../arabic.html" class="close-btn">&times;</a>
+<h1>تمت العملية بنجاح!</h1>
+  <h1>تم التسجيل</h1>
+ <div class="rank">رقم التصنيف<br><strong>#٥٩٤</strong></div>
+     <p>تهانينا! تم استلام بطاقة المشاركة في المسابقة بنجاح<br>شكرا لكم!</p>
+<script>
+fetch('/counter.php', {
+  method: 'POST',
+  headers: {'Content-Type':'application/x-www-form-urlencoded'},
+  body: 'increment=1'
+})
+.then(r => r.json())
+.then(d => {
+  const strong = document.querySelector('.rank strong');
+  if (strong) strong.textContent = '#' + d.count;
+})
+.catch(()=>{});
+</script>
+
+</body>
+</html>

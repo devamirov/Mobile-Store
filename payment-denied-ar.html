@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فشل الدفع — خطأ في بوابة الدفع</title>
+  <style>
+    :root{--card:#0b1022;--muted:#9aa4bf;--err:#ef4444;--ring:rgba(239,68,68,.25);--shadow:0 10px 30px rgba(0,0,0,.35);}
+    body{margin:0;font-family:'Tajawal',Arial,sans-serif;color:#fff;background:#fff;display:flex;align-items:center;justify-content:center;height:100vh;padding:24px;}
+    .card{max-width:720px;background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:18px;box-shadow:var(--shadow);padding:80px 24px;position:relative;}
+    .header{display:flex;gap:16px;align-items:center;margin-bottom:12px;flex-direction:row-reverse;}
+    .tick{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.45);}
+    .tick svg{width:30px;height:30px;}
+    h1{font-size:24px;margin:0;}
+    .sub{color:var(--muted);font-size:14px;margin:6px 0 18px;}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+    .pill{font-size:13px;color:#ffd9d9;background:rgba(239,68,68,.1);padding:6px 10px;border-radius:6px;}
+    .note{margin-top:12px;padding:10px;border:1px dashed rgba(255,255,255,.2);border-radius:12px;font-size:13px;color:#fecaca;background:rgba(239,68,68,.07);}
+    .actions{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-direction:row-reverse;}
+    .btn{border:0;cursor:pointer;border-radius:6px;padding:10px 16px;font-weight:600;font-size:14px;background:#ef4444;color:#fff;}
+    .btn.outline{background:transparent;color:#cbd5e1;border:1px solid rgba(255,255,255,.2);}
+    .foot{margin-top:18px;font-size:12px;color:var(--muted);text-align:center;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <h1>للأسف — تم رفض عملية الدفع بالبطاقة.</h1>
+        <div class="sub">حدث خطأ في بوابة الدفع. نعمل على إصلاحه فورًا. لم يتم خصم أي مبالغ.</div>
+      </div>
+    </div>
+    <div class="pills" id="pills"></div>
+    <div class="note">إذا رأيت تفويضًا مؤقتًا من البنك الخاص بك، فسيتم عكسه تلقائيًا إذا لم يتم تحصيل الرسوم.</div>
+    <div class="actions">
+      <button class="btn" onclick="location.href='cardpayment-arabic.html'">المحاولة مرة أخرى</button>
+      <button class="btn outline" onclick="location.href='checkout-arabic.html#payments'">اختيار طريقة أخرى</button>
+      <button class="btn" onclick="location.href='mailto:free@promotech.coupons'">الاتصال بالدعم</button>
+    </div>
+    <div class="foot">تذكير: تحقق من رقم البطاقة، تاريخ الانتهاء، رمز CVV، وتوفر الرصيد. إذا استمرت المشكلة قد يكون البنك يحجب المدفوعات عبر الإنترنت.</div>
+  </div>
+<script>
+function qp(k){return new URL(location.href).searchParams.get(k);}
+const ctx={amount:qp('amount'),method:qp('method'),orderId:qp('orderId'),reason:qp('reason')};
+const pills=document.getElementById('pills');
+function add(l,v){if(!v)return;const el=document.createElement('div');el.className='pill';el.textContent=l+': '+v;pills.appendChild(el);}
+add('المبلغ',ctx.amount);add('الطريقة',ctx.method||'البطاقة');add('رقم الطلب',ctx.orderId);add('السبب',ctx.reason);
+</script>
+</body>
+</html>

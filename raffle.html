@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giveaway Entry – PromoTech</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800 p-6">
+
+  <section class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-lg">
+    <p class="font-bold">Step 2 👇🏻</p>
+    <h2 class="text-2xl font-bold mb-4">🎬 Watch this short ad:</h2>
+    <video controls class="w-full rounded-md shadow mb-6">
+      <source src="apple.mp4" type="video/MP4">
+      Your browser does not support the video tag.
+    </video>
+     <p class="font-bold">Step 3 👇🏻</p>
+    <div class="bg-gray-100 p-4 rounded-lg mb-6">
+      <p class="mb-2 font-semibold">📊 Quick Poll: Which brand do you prefer?</p>
+      <label class="block mb-2">
+        <input type="radio" name="poll" class="mr-2"> Apple
+      </label>
+      <label class="block">
+        <input type="radio" name="poll" class="mr-2"> Samsung
+      </label>
+    </div>
+
+    
+    <p class="font-bold mt-6">Step 4 👇🏻</p>
+    <div class="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-200">
+      <div class="mb-4">
+        <label for="fullName" class="block text-sm font-semibold mb-1">Full Name <span class="text-red-600">*</span></label>
+        <input id="fullName" type="text" class="w-full border rounded-md px-3 py-2" placeholder="Joseph Khoury" required>
+      </div>
+      <div class="mb-4">
+        <label for="country" class="block text-sm font-semibold mb-1">Country <span class="text-red-600">*</span></label>
+        <input id="country" type="text" class="w-full border rounded-md px-3 py-2" placeholder="Lebanon" required>
+      </div>
+      <div class="mb-4">
+        <label for="fbField" class="block text-sm font-semibold mb-1">Facebook Username <span class="text-red-600">*</span></label>
+        <input id="fbField" type="text" class="w-full border rounded-md px-3 py-2" placeholder="@username / email / +961..." required>
+      </div>
+      <div class="mb-2">
+        <label for="igField"
+      </div>
+<div class="mb-2">
+        <label for="ttField" class="block text-sm font-semibold mb-1">TikTok Username <span class="text-red-600">*</span></label>
+        <input id="ttField" type="text" class="w-full border rounded-md px-3 py-2" placeholder="@username / email / +961...">
+        
+      </div>
+      <div class="mb-2">
+        <label for="igField" class="block text-sm font-semibold mb-1">Instagram Username <span class="text-red-600">*</span></label>
+        <input id="igField" type="text" class="w-full border rounded-md px-3 py-2" placeholder="@username / email / +961..." required>
+      </div>
+      <p class="text-xs text-gray-500 mt-2">We’ll only use this to contact the winner.</p>
+      <p class="text-xs text-gray-500 mt-2">You only need to fill one of the social media fields(Most Active One).</p>
+    </div>
+
+    <button 
+      class="bg-blue-600 hover:bg-blue-700 text-white py-3 w-full rounded-lg font-semibold"
+      id="raffleSubmitBtn">
+      Submit To Enter Giveaway
+    </button>
+  </section>
+
+
+
+
+<script>
+  // Check authentication status
+  (function() {
+    const authStatus = sessionStorage.getItem('auth_status');
+    
+    if (!authStatus || authStatus !== 'authenticated') {
+      // User is not authenticated, redirect to giveaway page
+      alert('Please sign in first to enter the giveaway!');
+      window.location.href = 'giveaway.html';
+      return;
+    }
+    
+    // Display welcome message if user is authenticated
+    const userName = sessionStorage.getItem('user_name');
+    if (userName) {
+      console.log('Welcome back, ' + userName + '!');
+    }
+  })();
+
+  (function(){
+    const btn = document.getElementById('raffleSubmitBtn');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      const fullName = document.getElementById('fullName')?.value.trim();
+      const country  = document.getElementById('country')?.value.trim();
+      const fb       = document.getElementById('fbField')?.value.trim();
+      const ig       = document.getElementById('igField')?.value.trim();
+      const tt       = document.getElementById('ttField')?.value.trim();
+
+      let missing = [];
+      if (!fullName) missing.push('Full Name');
+      if (!country) missing.push('Country');
+      if (!fb && !ig && !tt) missing.push('Facebook, Instagram or TikTok');
+
+      if (missing.length){
+        alert('Please fill: ' + missing.join(', '));
+        return;
+      }
+      try { sessionStorage.setItem('raffle_contact', JSON.stringify({ fullName, country, fb, ig, tt })); } catch(e){}
+      window.location.href = 'success.html';
+    });
+  })();
+</script>
+
+
+
+</body>
+</html>

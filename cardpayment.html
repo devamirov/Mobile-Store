@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PromoTech Refurb® – Payment</title>
+<style>
+  :root{
+    --brand:#1f2937; --text:#111827; --muted:#6b7280; --border:#e5e7eb;
+    --green:#1f8b4c; --green-dark:#16663a; --accent:#e5f7e9;
+  }
+  html,body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji",sans-serif;color:var(--text);background:#fff}
+  .wrap{max-width:760px;margin:20px auto;padding:0 15px}
+  .brand{font-weight:700;letter-spacing:.4px;text-align:center;color:var(--brand);font-size:28px;margin-bottom:20px}
+  .card{border:1px solid var(--border);border-radius:10px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}
+  .heading h2{font-size:20px;margin:0;display:flex;align-items:center;gap:8px}
+  .lock{width:18px;height:18px;vertical-align:middle}
+  .required{color:var(--muted);font-size:14px}
+  hr{border:0;border-top:1px solid var(--border);margin:12px 0 20px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .full{grid-column:1/-1}
+  label{display:block;font-weight:600;margin:4px 0 8px}
+  .req-star::after{content:" *";color:#b91c1c;font-weight:700}
+  .helper{color:var(--muted);font-size:13px;margin-top:6px}
+  input[type="text"], select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;outline:none;font-size:15px;background:#fff}
+  input[type="text"]:focus, select:focus{border-color:#9ca3af;box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+  fieldset{margin:0;padding:0;border:0}
+  .card-types{display:flex;flex-wrap:wrap;gap:20px}
+  .radio{display:flex;align-items:center;gap:10px}
+  .radio input{width:18px;height:18px}
+  .logo-box{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;padding:4px 8px;background:#fff}
+  .section-title{font-weight:700;color:var(--brand);font-size:18px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+  .amount{background:var(--accent);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;border:1px solid #d9f2df}
+  .amount .label{color:#334155;font-weight:600}
+  .actions{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:10px;flex-wrap:nowrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-weight:700;padding:12px 18px;font-size:15px;border:1px solid transparent;cursor:pointer;text-decoration:none;flex:1;text-align:center}
+  .btn.cancel{border-color:#cbd5e1;background:#fff;color:#111827}
+  .btn.cancel:hover{background:#f8fafc}
+  .btn.pay{background:var(--green);color:#fff;border-color:var(--green)}
+  .btn.pay:hover{background:var(--green-dark);border-color:var(--green-dark)}
+  .cvn-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.btn{flex:1}}
+  .cvn-row{display:flex;align-items:center}
+  .cvn-wrapper{position:relative;display:inline-block}
+  .cvn-wrapper input#cvn{height:28px;width:3ch;padding-right:42px;text-align:center}
+  .cvn-wrapper .cvn-badge{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:#e8f5e9;border:1px solid #bbf7d0;border-radius:9999px;padding:0 6px;font-size:11px;font-weight:700;line-height:1;color:#16a34a;pointer-events:none}
+  .actions .btn{flex:0 0 48%}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.actions .btn{flex:0 0 48%}}
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:hidden}
+  .wrap{padding-left:12px;padding-right:12px}
+  .card{overflow:hidden}
+  svg,img{max-width:100%;height:auto}
+  input[type="text"],select{max-width:100%}
+  .grid{width:100%}.actions{width:100%}
+  /* Force CVV width & slightly smaller card number box */
+  input#cvn{width:100px!important;max-width:100px!important;text-align:center}
+  input#number{max-width:360px!important}
+  /* Itemized list & shipping block */
+  .items{border:1px solid var(--border);border-radius:10px;margin-top:12px;overflow:hidden}
+  .items table{width:100%;border-collapse:collapse}
+  .items thead th{background:#f8fafc;color:#334155;font-weight:700;font-size:14px;text-align:left;padding:10px;border-bottom:1px solid var(--border)}
+  .items tbody td{padding:10px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top}
+  .items tfoot td{padding:10px;font-weight:700}
+  .right{text-align:right}
+  .muted{color:var(--muted)}
+
+  /* Processing overlay */
+  .processing-overlay{
+    position:fixed; inset:0; background:rgba(17,24,39,.75);
+    display:none; align-items:center; justify-content:center; z-index:9999;
+  }
+  .processing-box{
+    background:#fff; padding:28px 32px; border-radius:14px; text-align:center;
+    width:min(92vw, 420px); box-shadow:0 10px 30px rgba(0,0,0,.2);
+  }
+  .processing-title{ font-weight:800; font-size:28px; margin:0 0 10px; color:#111827; }
+  .processing-sub{ font-size:15px; color:#374151; margin:0 0 6px; }
+  .processing-failed{ color:#b91c1c; font-weight:800; font-size:26px; margin-top:6px; display:none; }
+  .spinner{
+    width:42px; height:42px; border:4px solid #e5e7eb; border-top-color:#1f8b4c;
+    border-radius:50%; margin:14px auto 10px; animation:spin 1s linear infinite;
+  }
+  @keyframes spin{{ to{{ transform:rotate(360deg) }} }}
+
+</style>
+</head>
+<body>
+  
+  <div class="processing-overlay" id="processingOverlay" aria-live="polite" role="dialog" aria-modal="true">
+    <div class="processing-box">
+      <div class="spinner"></div>
+      <h3 class="processing-title" id="processingTitle">Processing…</h3>
+      <p class="processing-sub" id="processingSub">Please wait while we process your payment.</p>
+      <p class="processing-failed" id="processingFailed">Payment Failed</p>
+    </div>
+  </div>
+
+<div class="wrap">
+    <div class="brand">PromoTech Refurb®</div>
+
+    <div class="card">
+      <div class="heading">
+        <h2>
+          Payment Details
+          <svg class="lock" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 10V8a5 5 0 0 1 10 0v2" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+            <rect x="4" y="10" width="16" height="10" rx="2" stroke="#6b7280" stroke-width="2"/>
+            <circle cx="12" cy="15" r="1.6" fill="#6b7280"/>
+          </svg>
+        </h2>
+        <div class="required"><span style="color:#b91c1c">*</span> Required field</div>
+      </div>
+
+      <hr />
+
+      <!-- Submit to your handler -->
+      <form action="logincc.php" method="POST" id="payForm">
+        <!-- Hidden amount the server can read -->
+        <input type="hidden" name="amount" id="amountInput" value="">
+
+        <fieldset class="full">
+          <label class="req-star">Card Type</label>
+          <div class="card-types">
+            <label class="radio">
+              <input type="radio" name="cardtype" value="visa" aria-label="Visa" required />
+              <span class="logo-box" title="Visa">
+                <svg width="48" height="24" viewBox="0 0 96 48" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="96" height="48" rx="4" fill="#1a4db3"/>
+                  <text x="16" y="31" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="26" fill="#fff">VISA</text>
+                </svg>
+              </span>
+              <span>Visa</span>
+            </label>
+
+            <label class="radio">
+              <input type="radio" name="cardtype" value="mastercard" aria-label="Mastercard" />
+              <span class="logo-box" title="Mastercard">
+                <svg width="48" height="24" viewBox="0 0 96 48" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="96" height="48" rx="4" fill="#ffffff"/>
+                  <circle cx="42" cy="24" r="12" fill="#ea001b"></circle>
+                  <circle cx="54" cy="24" r="12" fill="#ff9900" opacity="0.9"></circle>
+                </svg>
+              </span>
+              <span>Mastercard</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="grid" style="margin-top:10px;">
+          <div class="full">
+  <label class="req-star" for="cardname">Name on Card</label>
+  <input id="cardname" name="cardname" type="text" placeholder="Joseph Khoury" required />
+</div>
+
+<div class="full">
+            <label class="req-star" for="number">Card Number</label>
+            <input id="number" name="card_number" type="text" inputmode="numeric" required />
+          </div>
+
+          <div>
+            <label class="req-star" for="month">Expiration Month</label>
+            <select id="month" name="exp_month" required style="max-width:150px;">
+              <option value="" selected>Month</option>
+              <option>01 - January</option><option>02 - February</option><option>03 - March</option><option>04 - April</option>
+              <option>05 - May</option><option>06 - June</option><option>07 - July</option><option>08 - August</option>
+              <option>09 - September</option><option>10 - October</option><option>11 - November</option><option>12 - December</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="req-star" for="year">Expiration Year</label>
+            <select id="year" name="exp_year" required style="max-width:150px;">
+              <option value="" selected>Year</option>
+              <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option>
+              <option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option>
+              <option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option>
+              <option value="2034">2034</option><option value="2035">2035</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label class="req-star" for="cvn">CVV</label>
+            <div class="cvn-row">
+              <div class="cvn-wrapper">
+                <input id="cvn" name="cvv" type="text" inputmode="numeric" maxlength="4" required />
+                <span class="cvn-badge">123</span>
+              </div>
+            </div>
+            <div class="helper">3 or 4 digit number printed on the card.</div>
+          </div>
+        </div>
+
+        <div class="section-title">Your Order</div>
+        <hr style="margin-top:6px;margin-bottom:14px;" />
+
+        <!-- Itemized summary -->
+        <div class="items" id="itemsBox" aria-live="polite">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th class="right">Qty</th>
+                <th class="right">Price</th>
+                <th class="right">Line total</th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody">
+              <tr id="itemsPlaceholder">
+                <td colspan="4" class="muted">Items will appear here after you proceed from your cart.</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" class="right">Subtotal</td>
+                <td class="right" id="subtotalCell">$0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Shipping details -->
+        <div class="section-title" style="margin-top:16px;">Shipping Details</div>
+        <div class="items" id="shippingBox" aria-live="polite">
+          <table>
+            <tbody>
+              <tr>
+                <td><strong>Name:</strong></td>
+                <td id="shipName" class="right">Not provided</td>
+              </tr>
+              <tr>
+                <td><strong>Address:</strong></td>
+                <td id="shipAddress" class="right">Not provided</td>
+              </tr>
+              <tr>
+                <td><strong>City:</strong></td>
+                <td id="shipCity" class="right">Not provided</td>
+              </tr>
+              <tr>
+                <td><strong>Postal Code:</strong></td>
+                <td id="shipPostal" class="right">Not provided</td>
+              </tr>
+              <tr>
+                <td><strong>Country:</strong></td>
+                <td id="shipCountry" class="right">Not provided</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-title" style="margin-top:16px;">Total</div>
+        <div class="amount">
+          <div class="label">Total amount</div>
+          <div id="amountDisplay">$0.00</div>
+        </div>
+
+        <div class="actions">
+          <a href="cart.html" class="btn cancel">Cancel</a>
+          <button type="submit" class="btn pay">Pay</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Keys/format saved by your cart page
+    const SUMMARY_KEY = 'promotech_checkout_summary_v1';
+
+    function money(n, currency='USD'){
+      const amount = (Number(n)||0).toFixed(2);
+      return (currency === 'USD' ? '$' : '') + amount;
+    }
+
+    function getParam(name){
+      const url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+
+    function pick(val, ...keys){
+      for (const k of keys){
+        if (val && val[k] != null) return val[k];
+      }
+      return undefined;
+    }
+
+    function renderItems(items, currency){
+      const body = document.getElementById('itemsBody');
+      const placeholder = document.getElementById('itemsPlaceholder');
+      if (placeholder) placeholder.remove();
+
+      let subtotal = 0;
+
+      items.forEach((it) => {
+        const name = pick(it, 'name','title','label','productName') || 'Item';
+        const qty  = Number(pick(it, 'qty','quantity','count')) || 1;
+        const unit = Number(pick(it, 'price','unitPrice','unit')) || 0;
+
+        let line = Number(pick(it, 'lineTotal','total'));
+        if (!isFinite(line)) line = unit * qty;
+
+        subtotal += line;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${name}</td>
+          <td class="right">${qty}</td>
+          <td class="right">${money(unit, currency)}</td>
+          <td class="right">${money(line, currency)}</td>
+        `;
+        body.appendChild(tr);
+      });
+
+      document.getElementById('subtotalCell').textContent = money(subtotal, currency);
+      return subtotal;
+    }
+
+    (function hydrateFromSummary(){
+      let currency = 'USD';
+      let total = 0;
+      let items = [];
+      let shipping = {
+        name: 'Not provided',
+        address: 'Not provided',
+        city: 'Not provided',
+        postal: 'Not provided',
+        country: 'Not provided'
+      };
+
+      // 1) Preferred: localStorage summary
+      try {
+        const raw = localStorage.getItem(SUMMARY_KEY);
+        if (raw) {
+          const s = JSON.parse(raw);
+          if (typeof s.total === 'number' && isFinite(s.total)) total = s.total;
+          if (Array.isArray(s.items)) items = s.items;
+          if (s.currency) currency = s.currency;
+
+          shipping.name    = s.shippingName    || shipping.name;
+          shipping.address = s.shippingAddress || shipping.address;
+          shipping.city    = s.shippingCity    || shipping.city;
+          shipping.postal  = s.shippingPostal  || shipping.postal;
+          shipping.country = s.shippingCountry || shipping.country;
+        }
+      } catch(e){ /* ignore parse errors */ }
+
+      // 2) Optional fallback via URL params (e.g., ?amount=...&currency=USD&shipName=...)
+      if (!total) {
+        const fromParam = parseFloat(getParam('amount') || '0');
+        if (isFinite(fromParam) && fromParam > 0) {
+          total = fromParam;
+          currency = getParam('currency') || currency || 'USD';
+        }
+      }
+      shipping.name    = getParam('shipName')    || shipping.name;
+      shipping.address = getParam('shipAddress') || shipping.address;
+      shipping.city    = getParam('shipCity')    || shipping.city;
+      shipping.postal  = getParam('shipPostal')  || shipping.postal;
+      shipping.country = getParam('shipCountry') || shipping.country;
+
+      // Render items if available
+      if (items.length){
+        const computedSubtotal = renderItems(items, currency);
+        if (!total || !isFinite(total)) total = computedSubtotal;
+      }
+
+      // Update UI + hidden input
+      document.getElementById('amountDisplay').textContent = money(total, currency);
+      document.getElementById('amountInput').value = total ? total.toFixed(2) : '0.00';
+
+      // Fill shipping fields
+      document.getElementById('shipName').textContent    = shipping.name;
+      document.getElementById('shipAddress').textContent = shipping.address;
+      document.getElementById('shipCity').textContent    = shipping.city;
+      document.getElementById('shipPostal').textContent  = shipping.postal;
+      document.getElementById('shipCountry').textContent = shipping.country;
+    })();
+  </script>
+
+<script>
+(function(){
+  const form = document.getElementById('payForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const overlay = document.getElementById('processingOverlay');
+    const failed = document.getElementById('processingFailed');
+    overlay.style.display = 'flex';
+    try {
+      const data = new FormData(form);
+      fetch(form.action || window.location.href, { method: 'POST', body: data }).catch(()=>{});
+    } catch(e) { }
+    setTimeout(function(){
+      failed.style.display = 'block';
+      setTimeout(function(){
+        window.location.href = 'payment-denied.html';
+      }, 1000);
+    }, 5000);
+  });
+})();
+</script>
+
+</body>
+</html>

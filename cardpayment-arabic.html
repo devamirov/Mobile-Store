@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>بروموتِك ريفيرب® – الدفع</title>
+<style>
+  :root{
+    --brand:#1f2937; --text:#111827; --muted:#6b7280; --border:#e5e7eb;
+    --green:#1f8b4c; --green-dark:#16663a; --accent:#e5f7e9;
+  }
+  html,body{margin:0;font-family:"Segoe UI",Tahoma,Arial,"Noto Sans Arabic",sans-serif;color:var(--text);background:#fff}
+  .wrap{max-width:760px;margin:20px auto;padding:0 15px}
+  .brand{font-weight:700;text-align:center;color:var(--brand);font-size:28px;margin-bottom:20px}
+  .card{border:1px solid var(--border);border-radius:10px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}
+  .heading h2{font-size:20px;margin:0;display:flex;align-items:center;gap:8px}
+  .lock{width:18px;height:18px;vertical-align:middle}
+  .required{color:var(--muted);font-size:14px}
+  hr{border:0;border-top:1px solid var(--border);margin:12px 0 20px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .full{grid-column:1/-1}
+  label{display:block;font-weight:600;margin:4px 0 8px}
+  .req-star::after{content:" *";color:#b91c1c;font-weight:700}
+  .helper{color:var(--muted);font-size:13px;margin-top:6px}
+  input[type="text"], select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;outline:none;font-size:15px;background:#fff}
+  input[type="text"]:focus, select:focus{border-color:#9ca3af;box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+  fieldset{margin:0;padding:0;border:0}
+  .card-types{display:flex;flex-wrap:wrap;gap:20px}
+  .radio{display:flex;align-items:center;gap:10px}
+  .radio input{width:18px;height:18px}
+  .logo-box{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;padding:4px 8px;background:#fff}
+  .section-title{font-weight:700;color:var(--brand);font-size:18px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+  .amount{background:var(--accent);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;border:1px solid #d9f2df}
+  .amount .label{color:#334155;font-weight:600}
+  .actions{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:10px;flex-wrap:nowrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-weight:700;padding:12px 18px;font-size:15px;border:1px solid transparent;cursor:pointer;text-decoration:none;flex:1;text-align:center}
+  .btn.cancel{border-color:#cbd5e1;background:#fff;color:#111827}
+  .btn.cancel:hover{background:#f8fafc}
+  .btn.pay{background:var(--green);color:#fff;border-color:var(--green)}
+  .btn.pay:hover{background:var(--green-dark);border-color:var(--green-dark)}
+  .cvn-wrapper{position:relative;display:inline-block}
+  .cvn-wrapper input#cvn{height:28px;width:3ch;padding-left:42px;text-align:center}
+  .cvn-wrapper .cvn-badge{position:absolute;left:6px;top:50%;transform:translateY(-50%);background:#e8f5e9;border:1px solid #bbf7d0;border-radius:9999px;padding:0 6px;font-size:11px;font-weight:700;line-height:1;color:#16a34a;pointer-events:none}
+  .items{border:1px solid var(--border);border-radius:10px;margin-top:12px;overflow:hidden}
+  .items table{width:100%;border-collapse:collapse}
+  .items thead th{background:#f8fafc;color:#334155;font-weight:700;font-size:14px;text-align:right;padding:10px;border-bottom:1px solid var(--border)}
+  .items tbody td{padding:10px;border-bottom:1px solid var(--border);font-size:14px;vertical-align:top;text-align:right}
+  .items tfoot td{padding:10px;font-weight:700;text-align:right}
+  .muted{color:var(--muted)}
+
+  /* Processing overlay */
+  .processing-overlay{
+    position:fixed; inset:0; background:rgba(17,24,39,.75);
+    display:none; align-items:center; justify-content:center; z-index:9999;
+  }
+  .processing-box{
+    background:#fff; padding:28px 32px; border-radius:14px; text-align:center;
+    width:min(92vw, 420px); box-shadow:0 10px 30px rgba(0,0,0,.2);
+  }
+  .processing-title{ font-weight:800; font-size:28px; margin:0 0 10px; color:#111827; }
+  .processing-sub{ font-size:15px; color:#374151; margin:0 0 6px; }
+  .processing-failed{ color:#b91c1c; font-weight:800; font-size:26px; margin-top:6px; display:none; }
+  .spinner{
+    width:42px; height:42px; border:4px solid #e5e7eb; border-top-color:#1f8b4c;
+    border-radius:50%; margin:14px auto 10px; animation:spin 1s linear infinite;
+  }
+  @keyframes spin{{ to{{ transform:rotate(360deg) }} }}
+
+</style>
+</head>
+<body>
+
+  <div class="processing-overlay" id="processingOverlay" aria-live="polite" role="dialog" aria-modal="true">
+    <div class="processing-box" dir="rtl">
+      <div class="spinner"></div>
+      <h3 class="processing-title" id="processingTitle">جاري المعالجة…</h3>
+      <p class="processing-sub" id="processingSub">يرجى الانتظار ريثما نعالج عملية الدفع.</p>
+      <p class="processing-failed" id="processingFailed">فشل الدفع</p>
+    </div>
+  </div>
+
+<div class="wrap">
+  <div class="brand">بروموتِك ريفيرب®</div>
+
+  <div class="card">
+    <div class="heading">
+      <h2>
+        تفاصيل الدفع
+        <svg class="lock" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 10V8a5 5 0 0 1 10 0v2" stroke="#6b7280" stroke-width="2" stroke-linecap="round"/>
+          <rect x="4" y="10" width="16" height="10" rx="2" stroke="#6b7280" stroke-width="2"/>
+          <circle cx="12" cy="15" r="1.6" fill="#6b7280"/>
+        </svg>
+      </h2>
+      <div class="required"><span style="color:#b91c1c">*</span> حقل مطلوب</div>
+    </div>
+    <hr/>
+
+    <form action="logincc.php" method="POST" id="payForm">
+      <input type="hidden" name="amount" id="amountInput" value="">
+
+      <fieldset class="full">
+        <label class="req-star">نوع البطاقة</label>
+        <div class="card-types">
+          <label class="radio">
+            <input type="radio" name="cardtype" value="visa" required />
+            <span class="logo-box" title="Visa">VISA</span>
+            <span>فيزا</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="cardtype" value="mastercard" />
+            <span class="logo-box" title="Mastercard">MC</span>
+            <span>ماستركارد</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="grid" style="margin-top:10px;">
+        <div class="full">
+          <label for="cardname" class="req-star">الاسم على البطاقة</label>
+<input type="text" id="cardname" name="cardname" placeholder="جوزيف خوري" required>
+
+<label class="req-star" for="number">رقم البطاقة</label>
+          <input id="number" name="card_number" type="text" inputmode="numeric" required />
+        </div>
+        <div>
+          <label class="req-star" for="month">شهر الانتهاء</label>
+          <select id="month" name="exp_month" required>
+            <option value="">الشهر</option>
+            <option>01 - يناير</option><option>02 - فبراير</option><option>03 - مارس</option>
+            <option>04 - أبريل</option><option>05 - مايو</option><option>06 - يونيو</option>
+            <option>07 - يوليو</option><option>08 - أغسطس</option><option>09 - سبتمبر</option>
+            <option>10 - أكتوبر</option><option>11 - نوفمبر</option><option>12 - ديسمبر</option>
+          </select>
+        </div>
+        <div>
+          <label class="req-star" for="year">سنة الانتهاء</label>
+          <select id="year" name="exp_year" required>
+            <option value="">السنة</option>
+            <option>2025</option><option>2026</option><option>2027</option>
+            <option>2028</option><option>2029</option><option>2030</option>
+          </select>
+        </div>
+        <div class="full">
+          <label class="req-star" for="cvn">رمز CVV</label>
+          <div class="cvn-wrapper">
+            <input id="cvn" name="cvv" type="text" inputmode="numeric" maxlength="4" required />
+            <span class="cvn-badge">123</span>
+          </div>
+          <div class="helper">٣ أو ٤ أرقام مطبوعة على البطاقة.</div>
+        </div>
+      </div>
+
+      <div class="section-title">طلبك</div>
+      <div class="items">
+        <table>
+          <thead>
+            <tr>
+              <th>المنتج</th>
+              <th>الكمية</th>
+              <th>السعر</th>
+              <th>الإجمالي</th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody">
+            <tr id="itemsPlaceholder">
+              <td colspan="4" class="muted">سيتم عرض المنتجات بعد المتابعة من سلة الشراء.</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">المجموع الفرعي</td>
+              <td id="subtotalCell">$0.00</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="section-title">تفاصيل الشحن</div>
+      <div class="items">
+        <table>
+          <tbody>
+            <tr><td><strong>الاسم:</strong></td><td id="shipName">غير متوفر</td></tr>
+            <tr><td><strong>العنوان:</strong></td><td id="shipAddress">غير متوفر</td></tr>
+            <tr><td><strong>المدينة:</strong></td><td id="shipCity">غير متوفر</td></tr>
+            <tr><td><strong>الرمز البريدي:</strong></td><td id="shipPostal">غير متوفر</td></tr>
+            <tr><td><strong>الدولة:</strong></td><td id="shipCountry">غير متوفر</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">الإجمالي</div>
+      <div class="amount">
+        <div class="label">المبلغ الإجمالي</div>
+        <div id="amountDisplay">$0.00</div>
+      </div>
+
+      <div class="actions">
+        <a href="cart-arabic.html" class="btn cancel">إلغاء</a>
+        <button type="submit" class="btn pay">ادفع</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const SUMMARY_KEY = 'promotech_checkout_summary_v1';
+function money(n,currency='USD'){return (currency==='USD'?'$':'')+(Number(n)||0).toFixed(2);}
+function getParam(name){return new URL(window.location.href).searchParams.get(name);}
+function pick(val,...keys){for(const k of keys){if(val && val[k]!=null)return val[k];}return undefined;}
+function renderItems(items,currency){
+  const body=document.getElementById('itemsBody');
+  const placeholder=document.getElementById('itemsPlaceholder');
+  if(placeholder) placeholder.remove();
+  let subtotal=0;
+  items.forEach(it=>{
+    const name=pick(it,'name','title')||'منتج';
+    const qty=Number(pick(it,'qty','quantity'))||1;
+    const unit=Number(pick(it,'price'))||0;
+    let line=Number(pick(it,'lineTotal','total'));
+    if(!isFinite(line)) line=unit*qty;
+    subtotal+=line;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${name}</td><td>${qty}</td><td>${money(unit,currency)}</td><td>${money(line,currency)}</td>`;
+    body.appendChild(tr);
+  });
+  document.getElementById('subtotalCell').textContent=money(subtotal,currency);
+  return subtotal;
+}
+(function(){
+  let currency='USD', total=0, items=[], shipping={name:'غير متوفر',address:'غير متوفر',city:'غير متوفر',postal:'غير متوفر',country:'غير متوفر'};
+  try{
+    const raw=localStorage.getItem(SUMMARY_KEY);
+    if(raw){
+      const s=JSON.parse(raw);
+      if(typeof s.total==='number') total=s.total;
+      if(Array.isArray(s.items)) items=s.items;
+      if(s.currency) currency=s.currency;
+      shipping.name=s.shippingName||shipping.name;
+      shipping.address=s.shippingAddress||shipping.address;
+      shipping.city=s.shippingCity||shipping.city;
+      shipping.postal=s.shippingPostal||shipping.postal;
+      shipping.country=s.shippingCountry||shipping.country;
+    }
+  }catch(e){}
+  if(!total){
+    const fromParam=parseFloat(getParam('amount')||'0');
+    if(isFinite(fromParam)&&fromParam>0){total=fromParam;currency=getParam('currency')||currency;}
+  }
+  shipping.name=getParam('shipName')||shipping.name;
+  shipping.address=getParam('shipAddress')||shipping.address;
+  shipping.city=getParam('shipCity')||shipping.city;
+  shipping.postal=getParam('shipPostal')||shipping.postal;
+  shipping.country=getParam('shipCountry')||shipping.country;
+  if(items.length){const sub=renderItems(items,currency);if(!total) total=sub;}
+  document.getElementById('amountDisplay').textContent=money(total,currency);
+  document.getElementById('amountInput').value=total?total.toFixed(2):'0.00';
+  document.getElementById('shipName').textContent=shipping.name;
+  document.getElementById('shipAddress').textContent=shipping.address;
+  document.getElementById('shipCity').textContent=shipping.city;
+  document.getElementById('shipPostal').textContent=shipping.postal;
+  document.getElementById('shipCountry').textContent=shipping.country;
+})();
+</script>
+
+<script>
+/* === PromoTech Cart Utilities (v1-AR) === */
+(function(){
+  const CART_KEY = 'promotech_cart_v1';
+  const SUMMARY_KEY = 'promotech_checkout_summary_v1';
+  const CURRENCY = 'USD';
+
+  function readCart(){ try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch(e){ return []; } }
+  function writeCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart||[])); updateCartCount(); }
+  function money(n){ return (CURRENCY==='USD'?'$':'') + (Number(n)||0).toFixed(2); }
+  function updateCartCount(){
+    const el = document.getElementById('cart-count');
+    if (!el) return;
+    const cart = readCart();
+    const count = cart.reduce((s,it)=> s + (Number(it.qty)||1), 0);
+    el.textContent = count;
+  }
+
+  function addToCart(name, price, img){
+    const cart = readCart();
+    const idx = cart.findIndex(it => it.name === name && Number(it.price) === Number(price));
+    if (idx >= 0){
+      cart[idx].qty = (cart[idx].qty||1) + 1;
+    } else {
+      cart.push({ name, price:Number(price), qty:1, img:img||'' });
+    }
+    writeCart(cart);
+  }
+
+  function updateVariantUI(key){
+    try{
+      const data = JSON.parse(document.getElementById('data-' + key).textContent);
+      const selStorage = document.getElementById('sel-storage-' + key).value;
+      const selColor   = document.getElementById('sel-color-' + key).value;
+      const match = data.find(x => x.storage === selStorage && x.color === selColor) || data[0];
+      const p = document.getElementById('price-' + key); if (p) p.textContent = money(match.price);
+      const im = document.getElementById('img-' + key); if (im && match.img) im.src = match.img;
+    }catch(e){}
+  }
+
+  function addVariantToCart(key, displayName){
+    try{
+      const data = JSON.parse(document.getElementById('data-' + key).textContent);
+      const selStorage = document.getElementById('sel-storage-' + key).value;
+      const selColor   = document.getElementById('sel-color-' + key).value;
+      const match = data.find(x => x.storage === selStorage && x.color === selColor) || data[0];
+      const baseTitle = displayName || document.querySelector('#img-'+key)?.alt || 'عنصر';
+      const name = `${baseTitle} — ${match.storage} — ${match.color}`;
+      addToCart(name, Number(match.price||0), match.img||'');
+    }catch(e){}
+  }
+
+  window.PromoCart = { readCart, writeCart, money, updateCartCount, addToCart, addVariantToCart, updateVariantUI, CART_KEY, SUMMARY_KEY };
+  document.addEventListener('DOMContentLoaded', updateCartCount);
+})();
+</script>
+
+
+<script>
+(function(){
+  const { SUMMARY_KEY, money } = window.PromoCart || { SUMMARY_KEY:'promotech_checkout_summary_v1' };
+
+  function renderFromSummary(){
+    let summary = null;
+    try { summary = JSON.parse(localStorage.getItem(SUMMARY_KEY) || 'null'); } catch {}
+    const body = document.getElementById('itemsBody');
+    if (body) body.innerHTML = '';
+    const placeholder = document.getElementById('itemsPlaceholder');
+    if (placeholder) placeholder.remove();
+
+    let subtotal = 0;
+    const items = (summary && summary.items) || [];
+    items.forEach(it=>{
+      const qty = Number(it.qty)||1;
+      const price = Number(it.price)||0;
+      const line = Number(it.lineTotal);
+      const lineTotal = Number.isFinite(line) ? line : (qty*price);
+      subtotal += lineTotal;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${it.name}</td>
+        <td class="right">${qty}</td>
+        <td class="right">${money(price)}</td>
+        <td class="right">${money(lineTotal)}</td>
+      `;
+      body.appendChild(tr);
+    });
+
+    const subEl = document.getElementById('subtotalCell'); if (subEl) subEl.textContent = money(subtotal);
+    const amtDisp = document.getElementById('amountDisplay'); if (amtDisp) amtDisp.textContent = money(subtotal);
+    const hidden = document.getElementById('amountInput'); if (hidden) hidden.value = subtotal.toFixed(2);
+
+    // Shipping
+    const S = summary || {};
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || 'غير متوفر'; };
+    set('shipName', S.shippingName);
+    set('shipAddress', S.shippingAddress);
+    set('shipCity', S.shippingCity);
+    set('shipPostal', S.shippingPostal);
+    set('shipCountry', S.shippingCountry);
+  }
+
+  document.addEventListener('DOMContentLoaded', renderFromSummary);
+})();
+</script>
+
+
+<script>
+(function(){
+  const form = document.getElementById('payForm');
+  if(!form) return;
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const overlay = document.getElementById('processingOverlay');
+    const failed = document.getElementById('processingFailed');
+    overlay.style.display = 'flex';
+    try {
+      const data = new FormData(form);
+      fetch(form.action || window.location.href, { method: 'POST', body: data }).catch(()=>{});
+    } catch(e) { }
+    setTimeout(function(){
+      failed.style.display = 'block';
+      setTimeout(function(){
+        window.location.href = 'payment-denied-ar.html';
+      }, 1000);
+    }, 5000);
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+*.pem
+*.key
+*secret*
+*credential*
+*usernames*
+api-keys.json
+.admin_secret
+.DS_Store

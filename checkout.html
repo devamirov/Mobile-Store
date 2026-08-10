@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PromoTech Refurb – Checkout / Execute Payment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <style>
+    .tab-active { border-bottom: 3px solid #2563eb; color: #2563eb; }
+    .hidden { display: none; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- Return Button Centered -->
+  <div class="mt-8 flex justify-center">
+    <a href="store.html" class="inline-flex items-center bg-white text-xl text-blue-700 font-semibold px-6 py-3 rounded-full shadow hover:bg-gray-100 transition space-x-2 animate-pulse duration-300 ease-in-out">
+      <!-- Left Arrow Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      <span>Return To Store</span>
+    </a>
+  </div>
+
+  <div class="max-w-4xl mx-auto p-6 md:p-10">
+    <header class="mb-8">
+      <h1 class="text-3xl font-extrabold">Checkout</h1>
+      <p class="text-gray-600">Choose a payment method and follow the steps. (Replace the addresses below with your real wallets.)</p>
+    </header>
+
+    <!-- Order Summary (NO items table, NO tax) -->
+    <section class="bg-white rounded-xl shadow p-5 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold">Order Summary</h2>
+          <p id="orderDesc" class="text-gray-600">Amount to pay</p>
+        </div>
+        <div class="text-right">
+          <div class="text-sm text-gray-500">Amount Due</div>
+          <div class="text-2xl font-extrabold"><span id="amount">0.00</span> <span id="currency">USD</span></div>
+        </div>
+      </div>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label class="block">
+          <span class="text-sm text-gray-700">Order ID</span>
+          <input id="orderId" type="text" class="mt-1 w-full border rounded-lg px-3 py-2" placeholder="e.g. PR-2025-0001" value="PR-2025-0001">
+        </label>
+        <label class="block">
+          <span class="text-sm text-gray-700">Amount (USD)</span>
+          <input id="amountInput" type="number" step="0.01" class="mt-1 w-full border rounded-lg px-3 py-2" value="0.00" oninput="syncAmount(true)">
+        </label>
+        <label class="block">
+          <span class="text-sm text-gray-700">Notes (optional)</span>
+          <input id="notes" type="text" class="mt-1 w-full border rounded-lg px-3 py-2" placeholder="Delivery notes, etc.">
+        </label>
+      </div>
+    </section>
+
+    <!-- Payment Tabs -->
+    <nav class="flex gap-6 border-b mb-6">
+      <button id="tab-btc" class="pb-3 font-semibold tab-active" onclick="showTab('btc')">₿ Bitcoin</button>
+      <button id="tab-usdt" class="pb-3 font-semibold" onclick="showTab('usdt')">USDT</button>
+      <button id="tab-card" class="pb-3 font-semibold text-gray-400 cursor-not-allowed opacity-50" disabled>Credit Card (Unavailable)</button>
+    </nav>
+    
+    <!-- Payment Notice -->
+    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+      <div class="flex items-center">
+        <svg class="w-5 h-5 text-yellow-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+        </svg>
+        <p class="text-yellow-800 font-medium">Credit Card payments are temporarily unavailable. Please use Bitcoin or USDT for your purchase.</p>
+      </div>
+    </div>
+
+    <!-- BTC Panel -->
+    <section id="panel-btc" class="bg-white rounded-xl shadow p-5 mb-8">
+      <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+        <img src="https://img.icons8.com/ios-filled/50/f7931a/bitcoin--v1.png" class="h-10 w-10" alt="BTC">Pay with Bitcoin
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block">
+            <span class="text-sm text-gray-700">Your BTC Address</span>
+            <input id="btcAddress" type="text" class="mt-1 w-full border rounded-lg px-3 py-2 mono"
+                   value="bc1qtxn6kd6svdeptwzfx8y0vec2les9h62kgemh5t" oninput="updateBTC()">
+          </label>
+          <label class="block mt-3">
+            <span class="text-sm text-gray-700">Amount in BTC (auto)</span>
+            <input id="btcAmount" type="text" class="mt-1 w-full border rounded-lg px-3 py-2 mono" placeholder="0.00000000" readonly>
+          </label>
+          <div class="mt-4 flex gap-3">
+            <button onclick="copyText('btcAddress')" class="px-4 py-2 rounded-lg bg-gray-800 text-white hover:bg-black">Copy Address</button>
+            <button id="btcSentBtn" onclick="markIntent('BTC')" class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">I Sent the Payment</button>
+          </div>
+          <p class="text-xs text-gray-500 mt-2">The QR encodes <span class="mono"></span> for supported wallets.</p>
+        </div>
+        <div class="text-center">
+          <div class="inline-block bg-white border rounded-xl p-3">
+            <img id="btcQR" class="w-48 h-48" alt="BTC QR" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=">
+          </div>
+          <div class="text-sm text-gray-600 mt-2 mono break-all" id="btcURI"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USDT Panel -->
+    <section id="panel-usdt" class="bg-white rounded-xl shadow p-5 mb-8 hidden">
+      <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+        <img src="https://img.icons8.com/ios-filled/50/26e07f/tether--v1.png" class="h-10 w-10" alt="USDT">Pay with USDT
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block">
+            <span class="text-sm text-gray-700">Network</span>
+            <select id="usdtNetwork" class="mt-1 w-full border rounded-lg px-3 py-2" onchange="updateUSDT()">
+              <option value="TRC20" selected>TRC20 (Tron)</option>
+              <option value="ERC20">ERC20 (Ethereum)</option>
+              <option value="BEP20">BEP20 (BSC)</option>
+            </select>
+          </label>
+          <label class="block mt-3">
+            <span class="text-sm text-gray-700">USDT Address</span>
+            <input id="usdtAddress" type="text" class="mt-1 w-full border rounded-lg px-3 py-2 mono"
+                   value="T_your_TRC20_wallet_here" oninput="updateUSDT()">
+          </label>
+          <label class="block mt-3">
+            <span class="text-sm text-gray-700">Amount in USDT (auto)</span>
+            <input id="usdtAmount" type="text" class="mt-1 w-full border rounded-lg px-3 py-2 mono" placeholder="0.00" readonly>
+          </label>
+          <div class="mt-4 flex gap-3">
+            <button onclick="copyText('usdtAddress')" class="px-4 py-2 rounded-lg bg-gray-800 text-white hover:bg-black">Copy Address</button>
+            <button id="usdtSentBtn" onclick="markIntent('USDT')" class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">I Sent the Payment</button>
+          </div>
+          <p class="text-xs text-gray-500 mt-2">Make sure the network matches your wallet transfer network.</p>
+        </div>
+        <div class="text-center">
+          <div class="inline-block bg-white border rounded-xl p-3">
+            <img id="usdtQR" class="w-48 h-48" alt="USDT QR" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=">
+          </div>
+          <div class="text-sm text-gray-600 mt-2 mono break-all" id="usdtURI"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD Panel -->
+    <section id="panel-card" class="bg-white rounded-xl shadow p-5 mb-8 hidden">
+      <h3 class="text-xl font-bold mb-4 flex items-center gap-3">
+        <img src="https://img.icons8.com/color/96/000000/visa.png" class="h-10 w-auto" alt="Visa">
+        <img src="https://img.icons8.com/color/96/000000/mastercard-logo.png" class="h-10 w-auto" alt="Mastercard">
+        Pay with Credit Card
+      </h3>
+      <p class="text-gray-600 mb-4">This button will redirect to your payment processor. Replace the URL below with your live gateway link.</p>
+      <div class="flex items-center gap-3 mb-6 justify-center">
+        <img src="https://img.icons8.com/ios-filled/50/000000/bank-card-back-side.png" class="h-12 w-auto" alt="Card">
+      </div>
+      <div class="text-center">
+        <a id="cardPayLink" href="cardpayment.html" target="_blank"
+           class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full font-semibold transition">
+          Pay Securely
+        </a>
+      </div>
+    </section>
+
+    <!-- Status / Help -->
+    <section class="bg-white rounded-xl shadow p-5">
+      <h4 class="text-lg font-bold mb-2">After Payment</h4>
+      <p class="text-gray-600">Once you submit the transaction, click <span class="font-semibold">“I Sent the Payment”</span>. We’ll verify on our side and email your receipt.</p>
+      <div id="status" class="mt-3 text-sm text-blue-700"></div>
+    </section>
+  </div>
+
+  <script>
+  // --- Network → Address mapping (edit anytime) ---
+  const USDT_ADDRESSES = {
+    TRC20: 'TYuTdjbScSnyzMTCZccfdriUrQKpxQMELT',            // Tron
+    ERC20: '0x69Cf6Cca45273EC58a8aA1838e26268ea819807B',   // Ethereum
+    BEP20: ''                                              // BSC (fill when ready)
+  };
+
+    // Tabs
+    function showTab(key){
+      // Only allow Bitcoin and USDT tabs
+      if (key === 'card') {
+        return; // Do nothing if credit card is clicked
+      }
+      
+      ['btc','usdt'].forEach(k => {
+        document.getElementById('panel-'+k).classList.toggle('hidden', k !== key);
+        document.getElementById('tab-'+k).classList.toggle('tab-active', k === key);
+      });
+    }
+
+    // Copy utility
+    function copyText(elId){
+      const el = document.getElementById(elId);
+      el.select();
+      el.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      const s = document.getElementById('status');
+      s.textContent = 'Copied to clipboard: ' + el.value;
+    }
+
+    // Sync amount (called when user edits the USD field)
+    function syncAmount(userEdited){
+      const v = parseFloat(document.getElementById('amountInput').value || '0') || 0;
+      document.getElementById('amount').textContent = v.toFixed(2);
+      if(userEdited){ updateAllCrypto(); }
+    }
+
+    // Load cart/URL total into summary
+    function initTotalsFromCart(){
+      const qs = new URLSearchParams(location.search);
+      const urlAmount = parseFloat(qs.get('amount') || '0');
+      let summary = null;
+      try { summary = JSON.parse(localStorage.getItem('promotech_checkout_summary_v1') || 'null'); } catch {}
+
+      let totalUSD = 0;
+      if (summary && typeof summary.total === 'number') totalUSD = summary.total;
+      if (urlAmount) totalUSD = urlAmount;
+
+      if (!totalUSD && document.getElementById('amountInput').value) {
+        totalUSD = parseFloat(document.getElementById('amountInput').value) || 0;
+      }
+
+      document.getElementById('amount').textContent = totalUSD.toFixed(2);
+      document.getElementById('amountInput').value = totalUSD.toFixed(2);
+      document.getElementById('orderDesc').textContent = (summary && summary.items)
+        ? (summary.items.map(it => `${it.qty||1}× ${it.name}`).join(' • ') || 'Amount to pay')
+        : 'Amount to pay';
+    }
+
+    // Price fetch + populate
+    async function updateAllCrypto(){
+      const usd = parseFloat(document.getElementById('amount').textContent || '0') || 0;
+      try{
+        const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,tether&vs_currencies=usd', {cache:'no-store'});
+        const data = await r.json();
+        const btcUSD = data.bitcoin && data.bitcoin.usd ? parseFloat(data.bitcoin.usd) : 0;
+        const usdtUSD = data.tether && data.tether.usd ? parseFloat(data.tether.usd) : 1;
+
+        // BTC
+        const btcAmount = btcUSD ? (usd / btcUSD) : 0;
+        document.getElementById('btcAmount').value = btcAmount ? btcAmount.toFixed(8) : '';
+        updateBTC();
+
+        // USDT (usually ~1:1 but we use fetched rate)
+        const usdtAmount = usdtUSD ? (usd / usdtUSD) : usd;
+        document.getElementById('usdtAmount').value = usdtAmount.toFixed(2);
+        updateUSDT();
+      }catch(e){
+        console.warn('Price fetch failed', e);
+        // Fallback: BTC empty, USDT = USD
+        document.getElementById('btcAmount').value = '';
+        document.getElementById('usdtAmount').value = usd.toFixed(2);
+        updateBTC();
+        updateUSDT();
+      }
+    }
+
+    function updateBTC(){
+      const addr = (document.getElementById('btcAddress').value || '').trim();
+      const amt = (document.getElementById('btcAmount').value || '').trim();
+      const uri = amt ? ('bitcoin:' + addr + '?amount=' + amt) : ('bitcoin:' + addr);
+      document.getElementById('btcURI').textContent = uri;
+      document.getElementById('btcQR').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(uri);
+    }
+
+    
+  function updateUSDT(){
+    const netSel = document.getElementById('usdtNetwork');
+    const addrInput = document.getElementById('usdtAddress');
+    const uriEl = document.getElementById('usdtURI');
+    const qrImg = document.getElementById('usdtQR');
+
+    const network = netSel ? netSel.value : 'TRC20';
+
+    // If we have a mapped address for this network, enforce it.
+    const mapped = USDT_ADDRESSES[network];
+    if (mapped && mapped.trim()) {
+      addrInput.value = mapped.trim();
+    }
+    // else: keep whatever the user typed
+
+    const addr = (addrInput.value || '').trim();
+
+    // Encode just the address in QR for broad wallet compatibility.
+    uriEl.textContent = addr;
+    qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(addr);
+  }
+
+
+    function markIntent(method){
+      const id = document.getElementById('orderId').value || '(no id)';
+      const amt = document.getElementById('amount').textContent + ' ' + document.getElementById('currency').textContent;
+      document.getElementById('status').innerHTML = '✅ Payment intent recorded: <b>' + method + '</b> for <b>' + amt + '</b> (Order ' + id + ').';
+    }
+
+    // Init
+    initTotalsFromCart();
+    updateAllCrypto();
+    // Redirect to thank-you page when user confirms payment
+    document.addEventListener('DOMContentLoaded', function(){
+      var b1 = document.getElementById('btcSentBtn');
+      var b2 = document.getElementById('usdtSentBtn');
+      function go(){ window.location.href = 'thank-you-payment.html'; }
+      if (b1) b1.addEventListener('click', function(){ setTimeout(go, 50); });
+      if (b2) b2.addEventListener('click', function(){ setTimeout(go, 50); });
+    });
+
+  </script>
+
+<script>
+/* === PromoTech Cart Utilities (v1) === */
+(function(){
+  const CART_KEY = 'promotech_cart_v1';
+  const SUMMARY_KEY = 'promotech_checkout_summary_v1';
+  const CURRENCY = 'USD';
+
+  // Public on window to reuse across pages
+  function readCart(){ try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch(e){ return []; } }
+  function writeCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart||[])); updateCartCount(); }
+  function money(n){ return (CURRENCY==='USD'?'$':'') + (Number(n)||0).toFixed(2); }
+  function updateCartCount(){
+    const el = document.getElementById('cart-count');
+    if (!el) return;
+    const cart = readCart();
+    const count = cart.reduce((s,it)=> s + (Number(it.qty)||1), 0);
+    el.textContent = count;
+  }
+
+  // Add simple item
+  function addToCart(name, price, img){
+    const cart = readCart();
+    const idx = cart.findIndex(it => it.name === name && Number(it.price) === Number(price));
+    if (idx >= 0){
+      cart[idx].qty = (cart[idx].qty||1) + 1;
+    } else {
+      cart.push({ name, price:Number(price), qty:1, img:img||'' });
+    }
+    writeCart(cart);
+    // Optional toast
+    try{ if (window.alertAdded!==false){ /* no-op */ } }catch{}
+  }
+
+  // Variant helpers for store.html
+  function updateVariantUI(key){
+    try{
+      const data = JSON.parse(document.getElementById('data-' + key).textContent);
+      const selStorage = document.getElementById('sel-storage-' + key).value;
+      const selColor   = document.getElementById('sel-color-' + key).value;
+      const match = data.find(x => x.storage === selStorage && x.color === selColor) || data[0];
+      // Price label
+      const p = document.getElementById('price-' + key); if (p) p.textContent = money(match.price);
+      // Image swap
+      const im = document.getElementById('img-' + key); if (im && match.img) im.src = match.img;
+    }catch(e){ /* ignore */ }
+  }
+
+  function addVariantToCart(key, displayName){
+    try{
+      const data = JSON.parse(document.getElementById('data-' + key).textContent);
+      const selStorage = document.getElementById('sel-storage-' + key).value;
+      const selColor   = document.getElementById('sel-color-' + key).value;
+      const match = data.find(x => x.storage === selStorage && x.color === selColor) || data[0];
+      const baseTitle = displayName || document.querySelector('#img-'+key)?.alt || 'Item';
+      const name = `${baseTitle} — ${match.storage} — ${match.color}`;
+      addToCart(name, Number(match.price||0), match.img||'');
+    }catch(e){
+      console.warn('Variant add failed', e);
+    }
+  }
+
+  // Expose
+  window.PromoCart = { readCart, writeCart, money, updateCartCount, addToCart, addVariantToCart, updateVariantUI, CART_KEY, SUMMARY_KEY };
+
+  // Init count on every page
+  document.addEventListener('DOMContentLoaded', updateCartCount);
+})();
+</script>
+
+
+<script>
+(function(){
+  const { SUMMARY_KEY } = window.PromoCart || { SUMMARY_KEY:'promotech_checkout_summary_v1' };
+
+  function initTotalsFromCart(){
+    let summary = null;
+    try { summary = JSON.parse(localStorage.getItem(SUMMARY_KEY) || 'null'); } catch {}
+    const amountEl = document.getElementById('amount');
+    const amountInput = document.getElementById('amountInput');
+    const orderDesc = document.getElementById('orderDesc');
+    let totalUSD = 0;
+
+    if (summary && typeof summary.total === 'number') totalUSD = summary.total;
+    if (!totalUSD && amountInput && amountInput.value) {
+      totalUSD = parseFloat(amountInput.value) || 0;
+    }
+
+    if (amountEl) amountEl.textContent = (totalUSD).toFixed(2);
+    if (amountInput) amountInput.value = (totalUSD).toFixed(2);
+    if (orderDesc) orderDesc.textContent = (summary && summary.items)
+      ? (summary.items.map(it => `${it.qty||1}× ${it.name}`).join(' • ') || 'Amount to pay')
+      : 'Amount to pay';
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    initTotalsFromCart();
+    // If page already had its own updater (prices/QR), let it run too
+    try{ if (typeof updateAllCrypto==='function') updateAllCrypto(); }catch{}
+  });
+})();
+</script>
+
+</body>
+</html>
