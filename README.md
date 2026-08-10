@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/promotech-logo.png" width="180">
+  <img src="./assets/Mobile-Store-logo.ico" width="180">
 </p>
 
 <h1 align="center">PromoTech — Mobile Store</h1>
